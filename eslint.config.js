@@ -10,7 +10,15 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 
 export default tseslint.config(
-    { ignores: ['dist'] },
+    {
+        ignores: [
+            'dist/**',
+            'build/**',
+            'coverage/**',
+            'node_modules/**',
+            '.vite/**',
+        ],
+    },
     {
         /*
     Rules from `ts.configs.recommended` are included by default. For a full list of these rules,
@@ -47,8 +55,10 @@ export default tseslint.config(
             ...react.configs['jsx-runtime'].rules,
             ...jsxA11y.configs.recommended.rules,
             'react/react-in-jsx-scope': 'off',
+            'react/no-unstable-nested-components': 'error',
             'no-console': 'error',
             'no-shadow': 'error',
+            'no-alert': 'error',
             'react-refresh/only-export-components': [
                 'warn',
                 { allowConstantExport: true },
@@ -68,6 +78,7 @@ export default tseslint.config(
                     ],
                 },
             ],
+            'simple-import-sort/exports': 'error',
             '@typescript-eslint/naming-convention': [
                 'error',
                 {
@@ -83,6 +94,7 @@ export default tseslint.config(
                     format: ['PascalCase'],
                 },
             ],
+            '@typescript-eslint/no-explicit-any': 'error',
             'arrow-body-style': ['error', 'as-needed'],
         },
         /* Specify React version for eslint-plugin-react */

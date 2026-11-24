@@ -12,7 +12,8 @@
         "lint:fix": "eslint --fix .",
         "preview": "vite preview",
         "prettier": "npx prettier --write ./",
-        "postinstall": "husky install"
+        "postinstall": "husky install",
+        "pre-commit": "lint-staged"
     },
     "dependencies": {
         "@emotion/react": "11.14.0",
