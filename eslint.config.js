@@ -56,7 +56,12 @@ export default tseslint.config(
             ...jsxA11y.configs.recommended.rules,
             'react/react-in-jsx-scope': 'off',
             'react/no-unstable-nested-components': 'error',
-            'no-console': 'error',
+            'no-console': [
+                'error',
+                {
+                    allow: ['warn', 'error'],
+                },
+            ],
             'no-shadow': 'error',
             'no-alert': 'error',
             'react-refresh/only-export-components': [
@@ -87,7 +92,7 @@ export default tseslint.config(
                 },
                 {
                     selector: 'function',
-                    format: ['camelCase'],
+                    format: ['camelCase', 'PascalCase'],
                 },
                 {
                     selector: 'typeLike',
