@@ -1,13 +1,7 @@
-export const PAGE_NOT_FOUND = '404 - Page not found';
-
-export const HOME_PAGE = 'Home Page';
-
-export const APPLICATION_ERROR = 'Application error:';
-
-export const COMPONENT_STACK = 'Component stack:';
-
-export const SOMETHING_WENT_WRONG = 'Something went wrong.';
-
-export const CANNOT_DISPLAY_PAGE = "We're unable to display this page.";
-
-export const RELOAD = 'Reload application';
+export const MESSAGES = {
+    applicationError: 'Application error:',
+    componentStack: 'Component stack:',
+    somethingWentWrong: 'Something went wrong.',
+    cannotDisplayPage: "We're unable to display this page.",
+    reload: 'Reload application',
+} as const;

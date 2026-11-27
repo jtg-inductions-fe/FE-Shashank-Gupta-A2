@@ -1,5 +1,5 @@
-import HomePage from 'pages/HomePage';
-import NotFoundPage from 'pages/NotFoundPage';
+import HomePage from 'pages/home-page/HomePage';
+import NotFoundPage from 'pages/not-found-page/NotFoundPage';
 import { BrowserRouter, Route, Routes } from 'react-router';
 
 function App() {

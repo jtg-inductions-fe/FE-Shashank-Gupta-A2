@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import ErrorHandler from 'components/ErrorHandler';
+import ErrorHandler from 'components/error-boundary/ErrorHandler';
 import { Provider } from 'react-redux';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';

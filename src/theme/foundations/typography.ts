@@ -29,16 +29,55 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     fontWeightLight: 400,
     fontWeightRegular: 500,
     fontWeightMedium: 600,
+    fontWeightBold: 700,
 
     h1: {
         fontSize: typographyUtil.pxToRem(30),
         fontWeight: 700,
-        lineHeight: typographyUtil.pxToRem(45),
+        lineHeight: 1.3,
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(48),
-            lineHeight: typographyUtil.pxToRem(62.5),
         },
+    },
+
+    h2: {
+        fontSize: typographyUtil.pxToRem(24),
+        fontWeight: 600,
+        lineHeight: 1.3,
+    },
+
+    h3: {
+        fontSize: typographyUtil.pxToRem(20),
+        fontWeight: 600,
+        lineHeight: 1.4,
+    },
+
+    h4: {
+        fontSize: typographyUtil.pxToRem(18),
+        fontWeight: 600,
+        lineHeight: 1.4,
+    },
+
+    body1: {
+        fontSize: typographyUtil.pxToRem(16),
+        lineHeight: 1.5,
+    },
+
+    body2: {
+        fontSize: typographyUtil.pxToRem(14),
+        lineHeight: 1.5,
+    },
+
+    button: {
+        fontSize: typographyUtil.pxToRem(14),
+        fontWeight: 600,
+        textTransform: 'none',
+    },
+
+    caption: {
+        fontSize: typographyUtil.pxToRem(12),
+        lineHeight: 1.5,
     },
 });
 
