@@ -32,7 +32,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     fontWeightBold: 700,
 
     h1: {
-        fontSize: typographyUtil.pxToRem(30),
+        fontSize: typographyUtil.pxToRem(24),
         fontWeight: 700,
         lineHeight: 1.3,
 
@@ -42,41 +42,41 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
 
     h2: {
-        fontSize: typographyUtil.pxToRem(24),
+        fontSize: typographyUtil.pxToRem(20),
         fontWeight: 600,
         lineHeight: 1.3,
     },
 
     h3: {
-        fontSize: typographyUtil.pxToRem(20),
+        fontSize: typographyUtil.pxToRem(16),
         fontWeight: 600,
         lineHeight: 1.4,
     },
 
     h4: {
-        fontSize: typographyUtil.pxToRem(18),
+        fontSize: typographyUtil.pxToRem(14),
         fontWeight: 600,
         lineHeight: 1.4,
     },
 
     body1: {
-        fontSize: typographyUtil.pxToRem(16),
+        fontSize: typographyUtil.pxToRem(12),
         lineHeight: 1.5,
     },
 
     body2: {
-        fontSize: typographyUtil.pxToRem(14),
+        fontSize: typographyUtil.pxToRem(10),
         lineHeight: 1.5,
     },
 
     button: {
-        fontSize: typographyUtil.pxToRem(14),
+        fontSize: typographyUtil.pxToRem(10),
         fontWeight: 600,
         textTransform: 'none',
     },
 
     caption: {
-        fontSize: typographyUtil.pxToRem(12),
+        fontSize: typographyUtil.pxToRem(8),
         lineHeight: 1.5,
     },
 });

@@ -4,7 +4,7 @@
  */
 export const COLORS = {
     PRIMARY: {
-        MAIN: '#0E9F6E',
+        MAIN: '#010409',
     },
 
     SECONDARY: {
@@ -12,12 +12,12 @@ export const COLORS = {
     },
 
     BACKGROUND: {
-        DEFAULT: '#F6F8FA',
+        DEFAULT: '#0d1117',
         PAPER: '#FFFFFF',
     },
 
     TEXT: {
-        PRIMARY: '#1F2328',
+        PRIMARY: '#ffffff',
         SECONDARY: '#656D76',
     },
 
