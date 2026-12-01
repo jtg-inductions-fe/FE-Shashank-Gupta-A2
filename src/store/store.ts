@@ -1,10 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-const rootReducer = (state = {}) => state;
+import authReducer from './authSlice';
 
-type RootState = ReturnType<typeof rootReducer>;
+const rootReducer = {
+    auth: authReducer,
+};
 
-export const createAppStore = (preloadedState?: RootState) =>
+const createAppStore = (preloadedState?: Partial<RootState>) =>
     configureStore({
         reducer: rootReducer,
         preloadedState,
@@ -13,6 +15,7 @@ export const createAppStore = (preloadedState?: RootState) =>
 const store = createAppStore();
 
 type AppStore = ReturnType<typeof createAppStore>;
+type RootState = ReturnType<AppStore['getState']>;
 type AppDispatch = AppStore['dispatch'];
 
-export { type AppDispatch, type AppStore, type RootState, store };
+export { createAppStore, store, type AppDispatch, type AppStore, type RootState };
