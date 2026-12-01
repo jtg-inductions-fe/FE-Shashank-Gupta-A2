@@ -1,0 +1,12 @@
+export interface GitHubUser {
+    id: number;
+    login: string;
+    name: string | null;
+    avatar_url: string;
+    html_url: string;
+    bio: string | null;
+    location: string | null;
+    email: string | null;
+    followers: number;
+    following: number;
+}
