@@ -4,7 +4,7 @@ import type {
     TypographyUtils,
 } from '@mui/material/styles/createTypography';
 
-import { HTML_FONT_SIZE } from '@constant';
+import { FONT_WEIGHT, HTML_FONT_SIZE } from '@constant';
 
 /* Custom px to rem function */
 const typographyUtil: TypographyUtils = {
@@ -26,14 +26,14 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     fontFamily: 'Inter',
     htmlFontSize: HTML_FONT_SIZE,
 
-    fontWeightLight: 400,
-    fontWeightRegular: 500,
-    fontWeightMedium: 600,
-    fontWeightBold: 700,
+    fontWeightLight: FONT_WEIGHT.LIGHT,
+    fontWeightRegular: FONT_WEIGHT.REGULAR,
+    fontWeightMedium: FONT_WEIGHT.MEDIUM,
+    fontWeightBold: FONT_WEIGHT.BOLD,
 
     h1: {
         fontSize: typographyUtil.pxToRem(24),
-        fontWeight: 700,
+        fontWeight: FONT_WEIGHT.BOLD,
         lineHeight: 1.3,
 
         [theme.breakpoints.up('md')]: {
@@ -43,19 +43,19 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
 
     h2: {
         fontSize: typographyUtil.pxToRem(20),
-        fontWeight: 600,
+        fontWeight: FONT_WEIGHT.MEDIUM,
         lineHeight: 1.3,
     },
 
     h3: {
         fontSize: typographyUtil.pxToRem(16),
-        fontWeight: 600,
+        fontWeight: FONT_WEIGHT.MEDIUM,
         lineHeight: 1.4,
     },
 
     h4: {
         fontSize: typographyUtil.pxToRem(14),
-        fontWeight: 600,
+        fontWeight: FONT_WEIGHT.MEDIUM,
         lineHeight: 1.4,
     },
 
@@ -71,7 +71,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
 
     button: {
         fontSize: typographyUtil.pxToRem(10),
-        fontWeight: 600,
+        fontWeight: FONT_WEIGHT.MEDIUM,
         textTransform: 'none',
     },
 

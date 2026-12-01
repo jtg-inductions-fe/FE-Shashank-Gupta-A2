@@ -1,8 +1,8 @@
-import HomePage from 'pages/home-page/HomePage';
-import NotFoundPage from 'pages/not-found-page/NotFoundPage';
+import { HomePage } from 'pages/HomePage/HomePage';
+import { NotFoundPage } from 'pages/NotFoundPage/NotFoundPage';
 import { BrowserRouter, Route, Routes } from 'react-router';
 
-function App() {
+export function App() {
     return (
         <BrowserRouter>
             <Routes>
@@ -13,5 +13,3 @@ function App() {
         </BrowserRouter>
     );
 }
-
-export default App;
