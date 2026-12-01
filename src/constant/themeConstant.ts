@@ -4,39 +4,40 @@
  */
 export const COLORS = {
     PRIMARY: {
-        MAIN: '#010409',
+        MAIN: '#238636',
     },
 
     SECONDARY: {
-        MAIN: '#656D76',
+        MAIN: '#8B949E',
     },
 
     BACKGROUND: {
-        DEFAULT: '#0d1117',
-        PAPER: '#FFFFFF',
+        DEFAULT: '#0D1117',
+        PAPER: '#161B22',
+        HEADER: '#010409',
     },
 
     TEXT: {
-        PRIMARY: '#ffffff',
-        SECONDARY: '#656D76',
+        PRIMARY: '#E6EDF3',
+        SECONDARY: '#8B949E',
     },
 
-    DIVIDER: '#D0D7DE',
+    DIVIDER: '#30363D',
 
     SUCCESS: {
-        MAIN: '#1A7F37',
+        MAIN: '#3FB950',
     },
 
     ERROR: {
-        MAIN: '#CF222E',
+        MAIN: '#F85149',
     },
 
     WARNING: {
-        MAIN: '#9A6700',
+        MAIN: '#D29922',
     },
 
     INFO: {
-        MAIN: '#0969DA',
+        MAIN: '#58A6FF',
     },
 } as const;
 

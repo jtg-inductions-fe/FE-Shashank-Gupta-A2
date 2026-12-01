@@ -4,7 +4,8 @@ import { COLORS } from '@constant';
 
 /* Custom Palette */
 export const palette: PaletteOptions = {
-    // TODO: Add necessary colors here
+    mode: 'dark',
+
     primary: {
         main: COLORS.PRIMARY.MAIN,
     },
