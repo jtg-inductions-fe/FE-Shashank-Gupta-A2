@@ -2,11 +2,10 @@ import { Navigate, Outlet } from 'react-router';
 
 import { CircularProgress } from '@mui/material';
 
-import { useAppSelector } from '@app/hooks';
-
 import { ROUTES } from '@constant';
+import { useAppSelector } from '@store/hooks';
 
-function ProtectedRoute() {
+export const ProtectedRoute = () => {
     const { isAuthenticated, isInitializing } = useAppSelector(
         (state) => state.auth,
     );
@@ -20,6 +19,4 @@ function ProtectedRoute() {
     }
 
     return <Outlet />;
-}
-
-export default ProtectedRoute;
+};

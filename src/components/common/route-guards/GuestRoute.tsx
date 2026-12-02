@@ -1,10 +1,9 @@
 import { Navigate, Outlet } from 'react-router';
 
-import { useAppSelector } from '@app/hooks';
-
 import { ROUTES } from '@constant';
+import { useAppSelector } from '@store/hooks';
 
-function GuestRoute() {
+export const GuestRoute = () => {
     const { isAuthenticated, isInitializing } = useAppSelector(
         (state) => state.auth,
     );
@@ -18,6 +17,4 @@ function GuestRoute() {
     }
 
     return <Outlet />;
-}
-
-export default GuestRoute;
+};

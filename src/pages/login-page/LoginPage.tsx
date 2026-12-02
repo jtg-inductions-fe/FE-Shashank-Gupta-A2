@@ -1,13 +1,11 @@
-import { Container } from '@mui/material';
+import { Container, Stack } from '@mui/material';
 
-import LoginForm from '@components/login/LoginForm';
+import { LoginForm } from '@components/login/LoginForm';
 
-function LoginPage() {
-    return (
-        <Container maxWidth="sm" sx={{ py: 6 }}>
+export const LoginPage = () => (
+    <Container maxWidth="sm">
+        <Stack paddingY={6}>
             <LoginForm />
-        </Container>
-    );
-}
-
-export default LoginPage;
+        </Stack>
+    </Container>
+);

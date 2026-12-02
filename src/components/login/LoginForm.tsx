@@ -1,15 +1,13 @@
 import { type FormEvent, useState } from 'react';
-
 import { useNavigate } from 'react-router';
 
-import { Alert, Box, Button, TextField, Typography } from '@mui/material';
-
-import { login } from '@app/authThunks';
-import { useAppDispatch, useAppSelector } from '@app/hooks';
+import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
 
 import { ROUTES } from '@constant';
+import { useAppDispatch, useAppSelector } from '@store/hooks';
+import { login } from '@store/thunks/authThunks';
 
-function LoginForm() {
+export const LoginForm = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
@@ -28,16 +26,12 @@ function LoginForm() {
     };
 
     return (
-        <Box
+        <Stack
             component="form"
             onSubmit={(event) => {
                 void handleSubmit(event);
             }}
-            sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 2,
-            }}
+            spacing={2}
         >
             <Typography variant="h4" component="h1">
                 Login with GitHub
@@ -71,8 +65,6 @@ function LoginForm() {
             >
                 {isLoading ? 'Logging in...' : 'Login'}
             </Button>
-        </Box>
+        </Stack>
     );
-}
-
-export default LoginForm;
+};
