@@ -1,5 +1,4 @@
-
-import { useState, type MouseEvent } from 'react';
+import { type MouseEvent, useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -16,11 +15,11 @@ import {
     Typography,
 } from '@mui/material';
 
-import { logout } from '@app/authSlice';
-import { useAppDispatch, useAppSelector } from '@app/hooks';
 import { removeToken } from '@utils';
 
 import { NAVIGATION_ITEMS, ROUTES } from '@constant';
+import { useAppDispatch, useAppSelector } from '@store/hooks';
+import { logout } from '@store/slices/authSlice';
 
 export const Header = () => {
     const dispatch = useAppDispatch();
@@ -73,11 +72,7 @@ export const Header = () => {
                             </Stack>
                         </RouterLink>
 
-                        <Stack
-                            direction="row"
-                            alignItems="center"
-                            spacing={1}
-                        >
+                        <Stack direction="row" alignItems="center" spacing={1}>
                             {NAVIGATION_ITEMS.map((item) => (
                                 <Button
                                     key={item.path}
@@ -123,9 +118,7 @@ export const Header = () => {
                                     horizontal: 'right',
                                 }}
                             >
-                                <MenuItem disabled>
-                                    {user?.login}
-                                </MenuItem>
+                                <MenuItem disabled>{user?.login}</MenuItem>
 
                                 <Divider />
 
@@ -148,4 +141,4 @@ export const Header = () => {
             </Toolbar>
         </AppBar>
     );
-}
+};

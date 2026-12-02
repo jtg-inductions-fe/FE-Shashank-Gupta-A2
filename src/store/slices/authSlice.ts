@@ -1,7 +1,7 @@
-import { initializeAuth, login } from './authThunks';
+import { createSlice } from '@reduxjs/toolkit';
 
 import { MESSAGES } from '@constant';
-import { createSlice } from '@reduxjs/toolkit';
+import { initializeAuth, login } from '@store/thunks/authThunks';
 import type { AuthState } from '@types';
 
 const initialState: AuthState = {
@@ -44,6 +44,7 @@ const authSlice = createSlice({
             })
             .addCase(initializeAuth.fulfilled, (state, action) => {
                 state.isInitializing = false;
+                state.error = null;
 
                 if (action.payload) {
                     state.user = action.payload.user;
@@ -58,6 +59,7 @@ const authSlice = createSlice({
     },
 });
 
-export const { logout } = authSlice.actions;
+const { logout } = authSlice.actions;
+const authReducer = authSlice.reducer;
 
-export default authSlice.reducer;
+export { authReducer, logout };
