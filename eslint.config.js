@@ -77,7 +77,7 @@ export default tseslint.config(
                         ['^\\w'],
                         ['^@mui'],
                         [
-                            '^@(?:assets|components|constants|layout|routes|theme|types|utils|features|app)(?:/|$)',
+                            '^@(?:assets|components|constants|layout|routes|theme|types|utils|features|app|pages)(?:/|$)',
                         ],
                         ['^\\./', '^\\.\\./'],
                     ],
@@ -92,7 +92,7 @@ export default tseslint.config(
                 },
                 {
                     selector: 'function',
-                    format: ['camelCase', 'PascalCase'],
+                    format: ['camelCase'],
                 },
                 {
                     selector: 'typeLike',

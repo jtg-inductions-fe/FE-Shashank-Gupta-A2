@@ -3,13 +3,14 @@
         "baseUrl": "./src",
         "paths": {
             "@assets/*": ["assets/*"],
-            "@constant": ["constant/index"],
-            "@theme": ["theme/index"],
-            "@types": ["types/index"],
-            "@services": ["services/index"],
-            "@utils": ["utils/index"],
+            "@constant": ["constant"],
+            "@theme": ["theme"],
+            "@types": ["types"],
+            "@services": ["services"],
+            "@utils": ["utils"],
             "@app/*": ["app/*"],
-            "@components/*": ["components/*"]
+            "@components/*": ["components/*"],
+            "@pages/*": ["pages/*"]
         }
     }
 }

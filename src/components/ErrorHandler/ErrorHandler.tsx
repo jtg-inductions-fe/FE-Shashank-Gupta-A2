@@ -1,6 +1,6 @@
 import { Component, type ErrorInfo } from 'react';
 
-import { Box, Button, Container, Typography } from '@mui/material';
+import { Button, Container, Stack, Typography } from '@mui/material';
 
 import { ErrorHandlerProps, ErrorHandlerState } from './ErrorHandler.types';
 
@@ -30,15 +30,11 @@ class ErrorHandler extends Component<ErrorHandlerProps, ErrorHandlerState> {
         if (this.state.hasError) {
             return (
                 <Container maxWidth="md">
-                    <Box
-                        sx={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            textAlign: 'center',
-                            py: 10,
-                            gap: 2,
-                        }}
+                    <Stack
+                        direction="column"
+                        alignItems="center"
+                        textAlign="center"
+                        spacing={2}
                     >
                         <Typography variant="h4">
                             {MESSAGES.somethingWentWrong}
@@ -51,7 +47,7 @@ class ErrorHandler extends Component<ErrorHandlerProps, ErrorHandlerState> {
                         <Button variant="contained" onClick={reloadPage}>
                             Reload application
                         </Button>
-                    </Box>
+                    </Stack>
                 </Container>
             );
         }

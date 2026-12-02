@@ -34,39 +34,40 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     h1: {
         fontSize: typographyUtil.pxToRem(24),
         fontWeight: FONT_WEIGHT.BOLD,
-        lineHeight: 1.3,
+        lineHeight: typographyUtil.pxToRem(31),
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(48),
+            lineHeight: typographyUtil.pxToRem(58),
         },
     },
 
     h2: {
         fontSize: typographyUtil.pxToRem(20),
         fontWeight: FONT_WEIGHT.MEDIUM,
-        lineHeight: 1.3,
+        lineHeight: typographyUtil.pxToRem(26),
     },
 
     h3: {
         fontSize: typographyUtil.pxToRem(16),
         fontWeight: FONT_WEIGHT.MEDIUM,
-        lineHeight: 1.4,
+        lineHeight: typographyUtil.pxToRem(22),
     },
 
     h4: {
         fontSize: typographyUtil.pxToRem(14),
         fontWeight: FONT_WEIGHT.MEDIUM,
-        lineHeight: 1.4,
+        lineHeight: typographyUtil.pxToRem(20),
     },
 
     body1: {
         fontSize: typographyUtil.pxToRem(12),
-        lineHeight: 1.5,
+        lineHeight: typographyUtil.pxToRem(18),
     },
 
     body2: {
         fontSize: typographyUtil.pxToRem(10),
-        lineHeight: 1.5,
+        lineHeight: typographyUtil.pxToRem(16),
     },
 
     button: {
@@ -77,7 +78,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
 
     caption: {
         fontSize: typographyUtil.pxToRem(8),
-        lineHeight: 1.5,
+        lineHeight: typographyUtil.pxToRem(12),
     },
 });
 
