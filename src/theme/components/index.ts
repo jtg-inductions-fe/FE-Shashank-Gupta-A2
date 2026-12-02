@@ -20,7 +20,7 @@ export const components: Components = {
     MuiCssBaseline: {
         styleOverrides: `
             html {
-                fontSize: '62.5%';
+                font-size: 62.5%;
             }
 
             ${fontFaceDeclarations}

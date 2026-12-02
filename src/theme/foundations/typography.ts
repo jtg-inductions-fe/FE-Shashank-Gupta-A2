@@ -32,9 +32,9 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     fontWeightBold: FONT_WEIGHT.BOLD,
 
     h1: {
-        fontSize: typographyUtil.pxToRem(24),
+        fontSize: typographyUtil.pxToRem(30),
         fontWeight: FONT_WEIGHT.BOLD,
-        lineHeight: typographyUtil.pxToRem(31),
+        lineHeight: typographyUtil.pxToRem(36),
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(48),
@@ -43,42 +43,43 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
 
     h2: {
-        fontSize: typographyUtil.pxToRem(20),
+        fontSize: typographyUtil.pxToRem(24),
         fontWeight: FONT_WEIGHT.MEDIUM,
-        lineHeight: typographyUtil.pxToRem(26),
+        lineHeight: typographyUtil.pxToRem(29),
     },
 
     h3: {
-        fontSize: typographyUtil.pxToRem(16),
+        fontSize: typographyUtil.pxToRem(20),
+        fontWeight: FONT_WEIGHT.MEDIUM,
+        lineHeight: typographyUtil.pxToRem(24),
+    },
+
+    h4: {
+        fontSize: typographyUtil.pxToRem(18),
         fontWeight: FONT_WEIGHT.MEDIUM,
         lineHeight: typographyUtil.pxToRem(22),
     },
 
-    h4: {
-        fontSize: typographyUtil.pxToRem(14),
-        fontWeight: FONT_WEIGHT.MEDIUM,
-        lineHeight: typographyUtil.pxToRem(20),
-    },
-
     body1: {
-        fontSize: typographyUtil.pxToRem(12),
-        lineHeight: typographyUtil.pxToRem(18),
+        fontSize: typographyUtil.pxToRem(16),
+        lineHeight: typographyUtil.pxToRem(24),
     },
 
     body2: {
-        fontSize: typographyUtil.pxToRem(10),
-        lineHeight: typographyUtil.pxToRem(16),
+        fontSize: typographyUtil.pxToRem(14),
+        lineHeight: typographyUtil.pxToRem(20),
     },
 
     button: {
-        fontSize: typographyUtil.pxToRem(10),
+        fontSize: typographyUtil.pxToRem(14),
         fontWeight: FONT_WEIGHT.MEDIUM,
+        lineHeight: typographyUtil.pxToRem(20),
         textTransform: 'none',
     },
 
     caption: {
-        fontSize: typographyUtil.pxToRem(8),
-        lineHeight: typographyUtil.pxToRem(12),
+        fontSize: typographyUtil.pxToRem(10),
+        lineHeight: typographyUtil.pxToRem(16),
     },
 });
 

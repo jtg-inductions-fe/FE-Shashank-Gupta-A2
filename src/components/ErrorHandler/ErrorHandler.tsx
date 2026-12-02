@@ -1,14 +1,7 @@
 import { Component, type ErrorInfo } from 'react';
 
-import { Button, Container, Stack, Typography } from '@mui/material';
-
+import { ErrorFallback } from './ErrorFallback';
 import { ErrorHandlerProps, ErrorHandlerState } from './ErrorHandler.types';
-
-import { MESSAGES } from '@constant';
-
-function reloadPage() {
-    window.location.reload();
-}
 
 class ErrorHandler extends Component<ErrorHandlerProps, ErrorHandlerState> {
     state: ErrorHandlerState = {
@@ -28,28 +21,7 @@ class ErrorHandler extends Component<ErrorHandlerProps, ErrorHandlerState> {
 
     render() {
         if (this.state.hasError) {
-            return (
-                <Container maxWidth="md">
-                    <Stack
-                        direction="column"
-                        alignItems="center"
-                        textAlign="center"
-                        spacing={2}
-                    >
-                        <Typography variant="h4">
-                            {MESSAGES.somethingWentWrong}
-                        </Typography>
-
-                        <Typography color="text.secondary">
-                            We are unable to display this page.
-                        </Typography>
-
-                        <Button variant="contained" onClick={reloadPage}>
-                            Reload application
-                        </Button>
-                    </Stack>
-                </Container>
-            );
+            return <ErrorFallback />;
         }
 
         return this.props.children;
