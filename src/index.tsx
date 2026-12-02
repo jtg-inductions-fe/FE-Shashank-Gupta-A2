@@ -1,12 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
 
 import { App } from 'App';
-import { ErrorHandler } from 'components/ErrorHandler/ErrorHandler';
-import { Provider } from 'react-redux';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';
 
+import { ErrorHandler } from '@components/ErrorHandler';
 import { theme } from '@theme';
 
 import { store } from './store/store';
