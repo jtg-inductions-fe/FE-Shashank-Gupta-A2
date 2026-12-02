@@ -1,80 +1,65 @@
-import { Link } from 'react-router';
+import { Link as RouterLink } from 'react-router';
 
 import GitHubIcon from '@mui/icons-material/GitHub';
-import { AppBar, Box, Button, Toolbar, Typography } from '@mui/material';
+import {
+    AppBar,
+    Button,
+    Link,
+    Stack,
+    Toolbar,
+    Typography,
+} from '@mui/material';
 
 import { NAVIGATION_ITEMS, ROUTES } from '@constant';
 
-export function Header() {
-    return (
-        <AppBar
-            position="static"
-            sx={{
-                borderBottom: 1,
-                borderColor: 'divider',
-            }}
-        >
-            <Toolbar
-                sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                }}
+export const Header = () => (
+    <AppBar position="static">
+        <Toolbar>
+            <Stack
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+                width="100%"
             >
-                <Box
-                    sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                    }}
-                >
-                    <Box
-                        component={Link}
+                <Stack direction="row" alignItems="center" spacing={2}>
+                    <Link
+                        component={RouterLink}
                         to={ROUTES.HOME}
-                        sx={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 1,
-                            color: 'inherit',
-                            textDecoration: 'none',
-                        }}
+                        color="inherit"
+                        underline="none"
                     >
-                        <GitHubIcon fontSize="small" aria-hidden="true" />
+                        <Stack direction="row" alignItems="center" spacing={1}>
+                            <GitHubIcon aria-hidden="true" />
 
-                        <Typography variant="body2" component="span">
-                            GitHub Explorer
-                        </Typography>
-                    </Box>
+                            <Typography variant="body2">
+                                GitHub Explorer
+                            </Typography>
+                        </Stack>
+                    </Link>
 
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    <Stack direction="row" alignItems="center" spacing={1}>
                         {NAVIGATION_ITEMS.map((item) => (
                             <Button
                                 key={item.path}
-                                component={Link}
+                                component={RouterLink}
                                 to={item.path}
                                 color="inherit"
                             >
                                 {item.label}
                             </Button>
                         ))}
-                    </Box>
-                </Box>
+                    </Stack>
+                </Stack>
 
-                <Box
-                    sx={{
-                        display: 'flex',
-                    }}
+                <Button
+                    component={RouterLink}
+                    to={ROUTES.LOGIN}
+                    color="inherit"
+                    variant="outlined"
                 >
-                    <Button
-                        component={Link}
-                        to={ROUTES.LOGIN}
-                        color="inherit"
-                        variant="outlined"
-                        sx={{ ml: 2 }}
-                    >
-                        Login
-                    </Button>
-                </Box>
-            </Toolbar>
-        </AppBar>
-    );
-}
+                    Login
+                </Button>
+            </Stack>
+        </Toolbar>
+    </AppBar>
+);

@@ -2,12 +2,10 @@ import { Outlet } from 'react-router';
 
 import { Header } from './Header';
 
-export function Layout() {
-    return (
-        <>
-            <Header />
+export const Layout = () => (
+    <>
+        <Header />
 
-            <Outlet />
-        </>
-    );
-}
+        <Outlet />
+    </>
+);
