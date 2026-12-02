@@ -17,11 +17,10 @@ import {
     Typography,
 } from '@mui/material';
 
-import { removeToken } from '@utils';
-
 import { NAVIGATION_ITEMS, ROUTES } from '@constant';
 import { useAppDispatch, useAuth } from '@hooks';
 import { logout } from '@store/slices';
+import { removeToken } from '@utils';
 
 export const Header = () => {
     const dispatch = useAppDispatch();
