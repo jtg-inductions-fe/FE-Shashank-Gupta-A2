@@ -8,6 +8,7 @@ import {
     Button,
     Divider,
     IconButton,
+    Link,
     Menu,
     MenuItem,
     Skeleton,
@@ -16,11 +17,10 @@ import {
     Typography,
 } from '@mui/material';
 
-import { removeToken } from '@utils';
-
 import { NAVIGATION_ITEMS, ROUTES } from '@constant';
 import { useAppDispatch, useAppSelector } from '@store/hooks';
 import { logout } from '@store/slices/authSlice';
+import { removeToken } from '@utils';
 
 export const Header = () => {
     const dispatch = useAppDispatch();
@@ -55,25 +55,20 @@ export const Header = () => {
                     width="100%"
                 >
                     <Stack direction="row" alignItems="center" spacing={2}>
-                        <RouterLink
+                        <Link
+                            component={RouterLink}
                             to={ROUTES.HOME}
-                            style={{
-                                color: 'inherit',
-                                textDecoration: 'none',
-                            }}
+                            color="inherit"
+                            underline="none"
                         >
-                            <Stack
-                                direction="row"
-                                alignItems="center"
-                                spacing={1}
-                            >
+                            <Stack direction="row" alignItems="center" spacing={1}>
                                 <GitHubIcon aria-hidden="true" />
 
                                 <Typography variant="body2">
                                     GitHub Explorer
                                 </Typography>
                             </Stack>
-                        </RouterLink>
+                        </Link>
 
                         <Stack direction="row" alignItems="center" spacing={1}>
                             {NAVIGATION_ITEMS.map((item) => (
