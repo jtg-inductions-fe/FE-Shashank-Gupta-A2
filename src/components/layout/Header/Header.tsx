@@ -8,7 +8,7 @@ import {
     Button,
     Divider,
     IconButton,
-    Link,
+    Link as MuiLink,
     Menu,
     MenuItem,
     Skeleton,
@@ -22,6 +22,8 @@ import { useAppDispatch, useAppSelector } from '@store/hooks';
 import { logout } from '@store/slices/authSlice';
 import { removeToken } from '@utils';
 
+import { HeaderUserSearch } from './HeaderUserSearch';
+
 export const Header = () => {
     const dispatch = useAppDispatch();
     const { isAuthenticated, isInitializing, user } = useAppSelector(
@@ -29,6 +31,7 @@ export const Header = () => {
     );
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
     const isMenuOpen = Boolean(anchorEl);
 
     const handleAvatarClick = (event: MouseEvent<HTMLElement>) => {
@@ -55,7 +58,7 @@ export const Header = () => {
                     width="100%"
                 >
                     <Stack direction="row" alignItems="center" spacing={2}>
-                        <Link
+                        <MuiLink
                             component={RouterLink}
                             to={ROUTES.HOME}
                             color="inherit"
@@ -63,12 +66,11 @@ export const Header = () => {
                         >
                             <Stack direction="row" alignItems="center" spacing={1}>
                                 <GitHubIcon aria-hidden="true" />
-
                                 <Typography variant="body2">
                                     GitHub Explorer
                                 </Typography>
                             </Stack>
-                        </Link>
+                        </MuiLink>
 
                         <Stack direction="row" alignItems="center" spacing={1}>
                             {NAVIGATION_ITEMS.map((item) => (
@@ -83,6 +85,8 @@ export const Header = () => {
                             ))}
                         </Stack>
                     </Stack>
+
+                    <HeaderUserSearch />
 
                     {isInitializing ? (
                         <Skeleton variant="circular" width={40} height={40} />
@@ -119,9 +123,7 @@ export const Header = () => {
                                 }}
                             >
                                 <MenuItem disabled>{user?.login}</MenuItem>
-
                                 <Divider />
-
                                 <MenuItem onClick={handleLogout}>
                                     Logout
                                 </MenuItem>

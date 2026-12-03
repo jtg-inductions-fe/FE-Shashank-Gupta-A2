@@ -7,4 +7,5 @@ export const MESSAGES = {
     unableToAuthenticate:
         'Unable to authenticate with GitHub. Please try again.',
     githubApiRequestFailed: 'GitHub API request failed',
+    unableToFetchUsers: 'Unable to fetch GitHub users. Please try again.',
 } as const;
