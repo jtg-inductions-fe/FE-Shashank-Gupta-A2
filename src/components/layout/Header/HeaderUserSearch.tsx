@@ -1,5 +1,5 @@
-import { type UIEvent } from 'react';
-import { useNavigate } from 'react-router';
+import { type UIEvent, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
 
 import { useGitHubUserSearch } from 'hooks/useGitHubUserSearch';
 
@@ -31,6 +31,12 @@ export const HeaderUserSearch = () => {
         loadMoreUsers,
     } = useGitHubUserSearch();
 
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    useEffect(() => {
+        setSearchQuery(searchParams.get('search') ?? '');
+    }, [searchParams, setSearchQuery]);
+
     const handleListboxScroll = (event: UIEvent<HTMLUListElement>) => {
         const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
 
@@ -40,6 +46,25 @@ export const HeaderUserSearch = () => {
         if (isNearBottom) {
             void loadMoreUsers();
         }
+    };
+
+    const handleSearchInputChange = (value: string) => {
+        setSearchQuery(value);
+
+        setSearchParams(
+            (previousParams) => {
+                const nextParams = new URLSearchParams(previousParams);
+
+                if (value.trim()) {
+                    nextParams.set('search', value);
+                } else {
+                    nextParams.delete('search');
+                }
+
+                return nextParams;
+            },
+            { replace: true },
+        );
     };
 
     const handleUserSelect = (selectedUser: GitHubUser | null) => {
@@ -64,7 +89,7 @@ export const HeaderUserSearch = () => {
                 isOptionEqualToValue={(option, value) => option.id === value.id}
                 onInputChange={(_, value, reason) => {
                     if (reason === 'input' || reason === 'clear') {
-                        setSearchQuery(value);
+                        handleSearchInputChange(value);
                     }
                 }}
                 onChange={(_, selectedUser) => handleUserSelect(selectedUser)}
