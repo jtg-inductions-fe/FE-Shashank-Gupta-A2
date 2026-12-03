@@ -22,11 +22,14 @@ import { useAppDispatch, useAuth } from '@hooks';
 import { logout } from '@store/slices';
 import { removeToken } from '@utils';
 
+import { HeaderUserSearch } from './HeaderUserSearch';
+
 export const Header = () => {
     const dispatch = useAppDispatch();
     const { isAuthenticated, isInitializing, user } = useAuth();
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
     const isMenuOpen = Boolean(anchorEl);
 
     const handleAvatarClick = (event: MouseEvent<HTMLElement>) => {
@@ -86,6 +89,8 @@ export const Header = () => {
                         </Stack>
                     </Stack>
 
+                    <HeaderUserSearch />
+
                     {isInitializing ? (
                         <Skeleton variant="circular" width={40} height={40} />
                     ) : isAuthenticated ? (
@@ -121,9 +126,7 @@ export const Header = () => {
                                 }}
                             >
                                 <MenuItem disabled>{user?.login}</MenuItem>
-
                                 <Divider />
-
                                 <MenuItem onClick={handleLogout}>
                                     Logout
                                 </MenuItem>
