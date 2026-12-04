@@ -24,6 +24,7 @@ import { removeToken } from '@utils';
 
 import { HeaderUserSearch } from './HeaderUserSearch';
 
+
 export const Header = () => {
     const dispatch = useAppDispatch();
     const { isAuthenticated, isInitializing, user } = useAuth();

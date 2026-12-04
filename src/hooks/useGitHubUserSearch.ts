@@ -157,6 +157,10 @@ export const useGitHubUserSearch = () => {
         }
     };
 
+    const hasMore =
+        loadedResultCount.current <
+        Math.min(totalCount.current, MAX_SEARCH_RESULTS);
+
     return {
         searchQuery,
         setSearchQuery,
@@ -165,5 +169,6 @@ export const useGitHubUserSearch = () => {
         isLoadingMore,
         searchError,
         loadMoreUsers,
+        hasMore,
     };
 };
