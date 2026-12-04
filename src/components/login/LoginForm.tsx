@@ -7,6 +7,8 @@ import { ROUTES } from '@constant';
 import { useAppDispatch, useAppSelector } from '@store/hooks';
 import { login } from '@store/thunks/authThunks';
 
+const MIN_TOKEN_LENGTH = 8;
+
 export const LoginForm = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
@@ -15,6 +17,8 @@ export const LoginForm = () => {
 
     const [username, setUsername] = useState('');
     const [token, setToken] = useState('');
+
+    const isTokenInvalid = token.length > 0 && token.length < MIN_TOKEN_LENGTH;
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -31,7 +35,7 @@ export const LoginForm = () => {
             onSubmit={(event) => {
                 void handleSubmit(event);
             }}
-            spacing={2}
+            spacing={5}
         >
             <Typography variant="h4" component="h1">
                 Login with GitHub
@@ -56,6 +60,17 @@ export const LoginForm = () => {
                 required
                 fullWidth
                 autoComplete="off"
+                error={isTokenInvalid}
+                helperText={
+                    isTokenInvalid
+                        ? `Token must be at least ${MIN_TOKEN_LENGTH} characters long.`
+                        : ''
+                }
+                slotProps={{
+                    htmlInput: {
+                        minLength: MIN_TOKEN_LENGTH,
+                    },
+                }}
             />
 
             <Button
