@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 
 import { RouteErrorHandler } from '@components/ErrorHandler';
-import { Layout } from '@components/layout/Layout';
+import { Layout } from '@components/layout';
 import { HomePage } from '@pages/HomePage';
 import { NotFoundPage } from '@pages/NotFoundPage';
 
