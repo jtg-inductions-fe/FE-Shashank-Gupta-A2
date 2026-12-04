@@ -221,14 +221,14 @@ export const HeaderUserSearch = () => {
                             </Typography>
                         </Stack>
                     </Stack>
-                )}
-            />
+                    )}
+                />
 
-            {isLoadingMore && (
-                <Typography variant="caption" color="text.secondary">
-                    Loading more users...
-                </Typography>
-            )}
-        </Stack>
+                {isLoadingMore && (
+                    <Typography variant="caption" color="text.secondary">
+                        Loading more users...
+                    </Typography>
+                )}
+            </Stack>
     );
 };
