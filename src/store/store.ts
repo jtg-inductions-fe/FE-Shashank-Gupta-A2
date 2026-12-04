@@ -2,11 +2,17 @@ import { configureStore } from '@reduxjs/toolkit';
 
 const rootReducer = (state = {}) => state;
 
-export const store = configureStore({
-    reducer: rootReducer,
-});
+type RootState = ReturnType<typeof rootReducer>;
 
-type RootState = ReturnType<typeof store.getState>;
-type AppDispatch = typeof store.dispatch;
+export const createAppStore = (preloadedState?: RootState) =>
+    configureStore({
+        reducer: rootReducer,
+        preloadedState,
+    });
 
-export type { AppDispatch, RootState };
+const store = createAppStore();
+
+type AppStore = ReturnType<typeof createAppStore>;
+type AppDispatch = AppStore['dispatch'];
+
+export { type AppDispatch, type AppStore, type RootState, store };

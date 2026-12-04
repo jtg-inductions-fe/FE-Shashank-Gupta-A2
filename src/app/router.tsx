@@ -4,8 +4,11 @@ import { RouteErrorHandler } from '@components/ErrorHandler';
 import { HomePage } from '@pages/HomePage';
 import { NotFoundPage } from '@pages/NotFoundPage';
 
+import { Root } from './Root';
+
 const router = createBrowserRouter([
     {
+        element: <Root />,
         ErrorBoundary: RouteErrorHandler,
         children: [
             {

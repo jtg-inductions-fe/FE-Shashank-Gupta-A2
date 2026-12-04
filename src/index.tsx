@@ -1,13 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { RouterProvider } from 'react-router';
 import { Provider } from 'react-redux';
 
-import { App } from 'App';
-
-import { CssBaseline, ThemeProvider } from '@mui/material';
-
+import { router } from '@app/router';
 import { ErrorHandler } from '@components/ErrorHandler';
-import { theme } from '@theme';
 
 import { store } from './store/store';
 
@@ -16,12 +13,9 @@ const rootElement = document.getElementById('root') as HTMLElement;
 createRoot(rootElement).render(
     <StrictMode>
         <Provider store={store}>
-            <ThemeProvider theme={theme}>
-                <CssBaseline />
-                <ErrorHandler>
-                    <App />
-                </ErrorHandler>
-            </ThemeProvider>
+            <ErrorHandler>
+                <RouterProvider router={router} />
+            </ErrorHandler>
         </Provider>
     </StrictMode>,
 );

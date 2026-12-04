@@ -7,38 +7,38 @@ export const palette: PaletteOptions = {
     mode: 'dark',
 
     primary: {
-        main: COLORS.PRIMARY.MAIN,
+        main: COLORS.GREEN,
     },
 
     secondary: {
-        main: COLORS.SECONDARY.MAIN,
+        main: COLORS.GRAY,
     },
 
     background: {
-        default: COLORS.BACKGROUND.DEFAULT,
-        paper: COLORS.BACKGROUND.PAPER,
+        default: COLORS.BACKGROUND,
+        paper: COLORS.SURFACE,
     },
 
     text: {
-        primary: COLORS.TEXT.PRIMARY,
-        secondary: COLORS.TEXT.SECONDARY,
+        primary: COLORS.TEXT_PRIMARY,
+        secondary: COLORS.TEXT_SECONDARY,
     },
 
-    divider: COLORS.DIVIDER,
+    divider: COLORS.BORDER,
 
     success: {
-        main: COLORS.SUCCESS.MAIN,
+        main: COLORS.GREEN,
     },
 
     error: {
-        main: COLORS.ERROR.MAIN,
+        main: COLORS.RED,
     },
 
     warning: {
-        main: COLORS.WARNING.MAIN,
+        main: COLORS.YELLOW,
     },
 
     info: {
-        main: COLORS.INFO.MAIN,
+        main: COLORS.BLUE,
     },
 };

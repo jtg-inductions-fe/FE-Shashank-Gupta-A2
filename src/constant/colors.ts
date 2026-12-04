@@ -1,42 +1,21 @@
 /**
- * Color palette used in the application.
- * @constant
+ * Application color constants.
  */
 export const COLORS = {
-    PRIMARY: {
-        MAIN: '#238636',
-    },
+    GREEN: '#238636',
+    RED: '#F85149',
+    YELLOW: '#D29922',
+    BLUE: '#58A6FF',
+    GRAY: '#8B949E',
 
-    SECONDARY: {
-        MAIN: '#8B949E',
-    },
+    BLACK: '#010409',
+    WHITE: '#FFFFFF',
 
-    BACKGROUND: {
-        DEFAULT: '#0D1117',
-        PAPER: '#161B22',
-        HEADER: '#010409',
-    },
+    BACKGROUND: '#0D1117',
+    SURFACE: '#161B22',
 
-    TEXT: {
-        PRIMARY: '#E6EDF3',
-        SECONDARY: '#8B949E',
-    },
+    BORDER: '#30363D',
 
-    DIVIDER: '#30363D',
-
-    SUCCESS: {
-        MAIN: '#3FB950',
-    },
-
-    ERROR: {
-        MAIN: '#F85149',
-    },
-
-    WARNING: {
-        MAIN: '#D29922',
-    },
-
-    INFO: {
-        MAIN: '#58A6FF',
-    },
+    TEXT_PRIMARY: '#E6EDF3',
+    TEXT_SECONDARY: '#8B949E',
 } as const;
