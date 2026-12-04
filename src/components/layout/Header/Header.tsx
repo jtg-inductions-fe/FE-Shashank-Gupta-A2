@@ -17,12 +17,13 @@ import {
     Typography,
 } from '@mui/material';
 
-import { NAVIGATION_ITEMS, ROUTES } from '@constant';
-import { useAppDispatch, useAppSelector } from '@store/hooks';
-import { logout } from '@store/slices/authSlice';
 import { removeToken } from '@utils';
 
 import { HeaderUserSearch } from './HeaderUserSearch';
+
+import { NAVIGATION_ITEMS, ROUTES } from '@constant';
+import { useAppDispatch, useAppSelector } from '@store/hooks';
+import { logout } from '@store/slices/authSlice';
 
 export const Header = () => {
     const dispatch = useAppDispatch();
@@ -64,7 +65,11 @@ export const Header = () => {
                             color="inherit"
                             underline="none"
                         >
-                            <Stack direction="row" alignItems="center" spacing={1}>
+                            <Stack
+                                direction="row"
+                                alignItems="center"
+                                spacing={1}
+                            >
                                 <GitHubIcon aria-hidden="true" />
                                 <Typography variant="body2">
                                     GitHub Explorer
