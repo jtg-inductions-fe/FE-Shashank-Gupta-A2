@@ -12,17 +12,18 @@ const fontFaceDeclarations = `
         font-style: normal;
         font-weight: 500;
         src: url(${InterRegularWOFF2}) format('woff2'), 
-        url(${InterRegularTTF}) format('truetype');
+             url(${InterRegularTTF}) format('truetype');
       };
     `;
 
 export const components: Components = {
     MuiCssBaseline: {
-        styleOverrides: {
-            html: {
-                fontSize: '62.5%',
-            },
-            fontFaceDeclarations,
-        },
+        styleOverrides: `
+            html {
+                font-size: 62.5%;
+            }
+
+            ${fontFaceDeclarations}
+        `,
     },
 };

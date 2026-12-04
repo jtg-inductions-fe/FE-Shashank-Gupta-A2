@@ -3,8 +3,14 @@
         "baseUrl": "./src",
         "paths": {
             "@assets/*": ["assets/*"],
-            "@constant": ["constant/index"],
-            "@theme": ["theme/index"]
+            "@constant": ["constant"],
+            "@theme": ["theme"],
+            "@types": ["types"],
+            "@services": ["services"],
+            "@utils": ["utils"],
+            "@app/*": ["app/*"],
+            "@components/*": ["components/*"],
+            "@pages/*": ["pages/*"]
         }
     }
 }

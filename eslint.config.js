@@ -10,7 +10,15 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 
 export default tseslint.config(
-    { ignores: ['dist'] },
+    {
+        ignores: [
+            'dist/**',
+            'build/**',
+            'coverage/**',
+            'node_modules/**',
+            '.vite/**',
+        ],
+    },
     {
         /*
     Rules from `ts.configs.recommended` are included by default. For a full list of these rules,
@@ -47,8 +55,15 @@ export default tseslint.config(
             ...react.configs['jsx-runtime'].rules,
             ...jsxA11y.configs.recommended.rules,
             'react/react-in-jsx-scope': 'off',
-            'no-console': 'error',
+            'react/no-unstable-nested-components': 'error',
+            'no-console': [
+                'error',
+                {
+                    allow: ['warn', 'error'],
+                },
+            ],
             'no-shadow': 'error',
+            'no-alert': 'error',
             'react-refresh/only-export-components': [
                 'warn',
                 { allowConstantExport: true },
@@ -57,17 +72,23 @@ export default tseslint.config(
                 'error',
                 {
                     groups: [
-                        // TODO: Update the groups as per the requirement.
-                        ['^react$', '^react-dom'],
+                        [
+                            '^react$',
+                            '^react-dom(?:/.*)?$',
+                            '^react-router(?:/.*)?$',
+                            '^react-redux(?:/.*)?$',
+                            '^@reduxjs/toolkit(?:/.*)?$',
+                        ],
                         ['^\\w'],
                         ['^@mui'],
                         [
-                            '^@(?:|assets|components|constant|layout|routes|theme)',
+                            '^@(?:assets|components|constants|layout|routes|theme|types|utils|features|app|pages|services)(?:/|$)',
                         ],
                         ['^\\./', '^\\.\\./'],
                     ],
                 },
             ],
+            'simple-import-sort/exports': 'error',
             '@typescript-eslint/naming-convention': [
                 'error',
                 {
@@ -83,6 +104,7 @@ export default tseslint.config(
                     format: ['PascalCase'],
                 },
             ],
+            '@typescript-eslint/no-explicit-any': 'error',
             'arrow-body-style': ['error', 'as-needed'],
         },
         /* Specify React version for eslint-plugin-react */

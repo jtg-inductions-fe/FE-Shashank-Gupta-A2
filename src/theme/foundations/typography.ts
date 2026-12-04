@@ -4,7 +4,7 @@ import type {
     TypographyUtils,
 } from '@mui/material/styles/createTypography';
 
-import { HTML_FONT_SIZE } from '@constant';
+import { FONT_WEIGHT, HTML_FONT_SIZE } from '@constant';
 
 /* Custom px to rem function */
 const typographyUtil: TypographyUtils = {
@@ -26,19 +26,60 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     fontFamily: 'Inter',
     htmlFontSize: HTML_FONT_SIZE,
 
-    fontWeightLight: 400,
-    fontWeightRegular: 500,
-    fontWeightMedium: 600,
+    fontWeightLight: FONT_WEIGHT.LIGHT,
+    fontWeightRegular: FONT_WEIGHT.REGULAR,
+    fontWeightMedium: FONT_WEIGHT.MEDIUM,
+    fontWeightBold: FONT_WEIGHT.BOLD,
 
     h1: {
         fontSize: typographyUtil.pxToRem(30),
-        fontWeight: 700,
-        lineHeight: typographyUtil.pxToRem(45),
+        fontWeight: FONT_WEIGHT.BOLD,
+        lineHeight: typographyUtil.pxToRem(36),
 
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(48),
-            lineHeight: typographyUtil.pxToRem(62.5),
+            lineHeight: typographyUtil.pxToRem(58),
         },
+    },
+
+    h2: {
+        fontSize: typographyUtil.pxToRem(24),
+        fontWeight: FONT_WEIGHT.MEDIUM,
+        lineHeight: typographyUtil.pxToRem(29),
+    },
+
+    h3: {
+        fontSize: typographyUtil.pxToRem(20),
+        fontWeight: FONT_WEIGHT.MEDIUM,
+        lineHeight: typographyUtil.pxToRem(24),
+    },
+
+    h4: {
+        fontSize: typographyUtil.pxToRem(18),
+        fontWeight: FONT_WEIGHT.MEDIUM,
+        lineHeight: typographyUtil.pxToRem(22),
+    },
+
+    body1: {
+        fontSize: typographyUtil.pxToRem(16),
+        lineHeight: typographyUtil.pxToRem(24),
+    },
+
+    body2: {
+        fontSize: typographyUtil.pxToRem(14),
+        lineHeight: typographyUtil.pxToRem(20),
+    },
+
+    button: {
+        fontSize: typographyUtil.pxToRem(14),
+        fontWeight: FONT_WEIGHT.MEDIUM,
+        lineHeight: typographyUtil.pxToRem(20),
+        textTransform: 'none',
+    },
+
+    caption: {
+        fontSize: typographyUtil.pxToRem(10),
+        lineHeight: typographyUtil.pxToRem(16),
     },
 });
 

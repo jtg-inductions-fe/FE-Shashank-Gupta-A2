@@ -110,5 +110,5 @@ To set up the project on your local environment, follow these steps:
 11. **Setup Husky (If pre-commit hooks are not working)**
 
     ```bash
-    yarn postinstall
+    yarn prepare
     ```
