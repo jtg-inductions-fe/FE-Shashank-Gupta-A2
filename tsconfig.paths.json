@@ -10,7 +10,8 @@
             "@utils": ["utils"],
             "@app/*": ["app/*"],
             "@components/*": ["components/*"],
-            "@pages/*": ["pages/*"]
+            "@pages/*": ["pages/*"],
+            "@store/*": ["store/*"]
         }
     }
 }
