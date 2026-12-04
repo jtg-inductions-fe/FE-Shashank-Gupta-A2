@@ -18,7 +18,7 @@ const login = createAsyncThunk<AuthResponse, LoginCredentials, AuthThunkConfig>(
             const user = await githubFetch<GitHubUser>('/user', token);
 
             if (user.login.toLowerCase() !== username.trim().toLowerCase()) {
-                return rejectWithValue(MESSAGES.invalidUsernamePassword);
+                return rejectWithValue(MESSAGES.invalidUsernamePat);
             }
 
             saveToken(token);
@@ -29,7 +29,7 @@ const login = createAsyncThunk<AuthResponse, LoginCredentials, AuthThunkConfig>(
             };
         } catch (error) {
             if (error instanceof GitHubApiError && error.status === 401) {
-                return rejectWithValue(MESSAGES.invalidUsernamePassword);
+                return rejectWithValue(MESSAGES.invalidUsernamePat);
             }
 
             return rejectWithValue(MESSAGES.unableToAuthenticate);

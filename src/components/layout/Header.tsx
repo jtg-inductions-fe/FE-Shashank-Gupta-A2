@@ -10,6 +10,7 @@ import {
     IconButton,
     Menu,
     MenuItem,
+    Skeleton,
     Stack,
     Toolbar,
     Typography,
@@ -23,7 +24,9 @@ import { logout } from '@store/slices/authSlice';
 
 export const Header = () => {
     const dispatch = useAppDispatch();
-    const { isAuthenticated, user } = useAppSelector((state) => state.auth);
+    const { isAuthenticated, isInitializing, user } = useAppSelector(
+        (state) => state.auth,
+    );
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const isMenuOpen = Boolean(anchorEl);
@@ -86,7 +89,9 @@ export const Header = () => {
                         </Stack>
                     </Stack>
 
-                    {isAuthenticated ? (
+                    {isInitializing ? (
+                        <Skeleton variant="circular" width={40} height={40} />
+                    ) : isAuthenticated ? (
                         <>
                             <IconButton
                                 onClick={handleAvatarClick}
