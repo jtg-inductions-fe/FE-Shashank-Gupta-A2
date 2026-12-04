@@ -15,16 +15,16 @@ export const palette: PaletteOptions = {
     },
 
     background: {
-        default: COLORS.BACKGROUND,
-        paper: COLORS.SURFACE,
+        default: COLORS.DARK_GRAY,
+        paper: COLORS.CHARCOAL,
     },
 
     text: {
-        primary: COLORS.TEXT_PRIMARY,
-        secondary: COLORS.TEXT_SECONDARY,
+        primary: COLORS.LIGHT_GRAY,
+        secondary: COLORS.GRAY,
     },
 
-    divider: COLORS.BORDER,
+    divider: COLORS.SLATE_GRAY,
 
     success: {
         main: COLORS.GREEN,

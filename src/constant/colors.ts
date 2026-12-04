@@ -11,11 +11,8 @@ export const COLORS = {
     BLACK: '#010409',
     WHITE: '#FFFFFF',
 
-    BACKGROUND: '#0D1117',
-    SURFACE: '#161B22',
-
-    BORDER: '#30363D',
-
-    TEXT_PRIMARY: '#E6EDF3',
-    TEXT_SECONDARY: '#8B949E',
+    DARK_GRAY: '#0D1117',
+    CHARCOAL: '#161B22',
+    SLATE_GRAY: '#30363D',
+    LIGHT_GRAY: '#E6EDF3',
 } as const;
