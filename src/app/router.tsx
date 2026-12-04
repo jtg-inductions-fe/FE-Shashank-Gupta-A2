@@ -6,21 +6,26 @@ import { HomePage } from '@pages/HomePage';
 import { NotFoundPage } from '@pages/NotFoundPage';
 
 import { Root } from './Root';
+
 import { ROUTES } from '@constant';
 
 const router = createBrowserRouter([
     {
         element: <Root />,
         ErrorBoundary: RouteErrorHandler,
-        element: <Layout />,
         children: [
             {
-                path: ROUTES.HOME,
-                Component: HomePage,
-            },
-            {
-                path: '*',
-                Component: NotFoundPage,
+                element: <Layout />,
+                children: [
+                    {
+                        path: ROUTES.HOME,
+                        Component: HomePage,
+                    },
+                    {
+                        path: '*',
+                        Component: NotFoundPage,
+                    },
+                ],
             },
         ],
     },
