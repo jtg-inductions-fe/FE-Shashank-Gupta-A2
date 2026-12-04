@@ -1,10 +1,17 @@
-import { configureStore } from '@reduxjs/toolkit';
+import {
+    combineReducers,
+    configureStore,
+    type ThunkAction,
+    type UnknownAction,
+} from '@reduxjs/toolkit';
 
 import { authReducer } from './slices/authSlice';
 
-const rootReducer = {
+const rootReducer = combineReducers({
     auth: authReducer,
-};
+});
+
+type RootState = ReturnType<typeof rootReducer>;
 
 const createAppStore = (preloadedState?: Partial<RootState>) =>
     configureStore({
@@ -15,7 +22,14 @@ const createAppStore = (preloadedState?: Partial<RootState>) =>
 const store = createAppStore();
 
 type AppStore = ReturnType<typeof createAppStore>;
-type RootState = ReturnType<AppStore['getState']>;
 type AppDispatch = AppStore['dispatch'];
+type AppThunk = ThunkAction<void, RootState, unknown, UnknownAction>;
 
-export { createAppStore, store, type AppDispatch, type AppStore, type RootState };
+export {
+    type AppDispatch,
+    type AppStore,
+    type AppThunk,
+    createAppStore,
+    type RootState,
+    store,
+};
