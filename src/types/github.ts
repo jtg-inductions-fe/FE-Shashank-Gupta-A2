@@ -10,3 +10,9 @@ export interface GitHubUser {
     followers: number;
     following: number;
 }
+
+export interface GitHubUserSearchResponse {
+    total_count: number;
+    incomplete_results: boolean;
+    items: GitHubUser[];
+}
