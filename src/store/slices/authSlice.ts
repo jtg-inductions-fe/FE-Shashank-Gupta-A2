@@ -11,6 +11,7 @@ const initialState: AuthState = {
     isLoading: false,
     isInitializing: true,
     error: null,
+    currentInitializationRequestId: null,
 };
 
 const authSlice = createSlice({
@@ -22,6 +23,7 @@ const authSlice = createSlice({
             state.token = null;
             state.isAuthenticated = false;
             state.error = null;
+            state.currentInitializationRequestId = null;
         },
     },
     extraReducers: (builder) => {
@@ -39,10 +41,20 @@ const authSlice = createSlice({
             })
             .addCase(login.rejected, (state, action) => {
                 state.isLoading = false;
-                state.error =
-                    action.payload ?? MESSAGES.invalidUsernamePassword;
+                state.error = action.payload ?? MESSAGES.invalidUsernamePat;
+            })
+            .addCase(initializeAuth.pending, (state, action) => {
+                state.isInitializing = true;
+                state.currentInitializationRequestId = action.meta.requestId;
             })
             .addCase(initializeAuth.fulfilled, (state, action) => {
+                if (
+                    state.currentInitializationRequestId !==
+                    action.meta.requestId
+                ) {
+                    return;
+                }
+
                 state.isInitializing = false;
                 state.error = null;
 
@@ -53,6 +65,12 @@ const authSlice = createSlice({
                 }
             })
             .addCase(initializeAuth.rejected, (state, action) => {
+                if (
+                    state.currentInitializationRequestId !==
+                    action.meta.requestId
+                ) {
+                    return;
+                }
                 state.isInitializing = false;
                 state.error = action.payload ?? MESSAGES.unableToRestoreSession;
             });

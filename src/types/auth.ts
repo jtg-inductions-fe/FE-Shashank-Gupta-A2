@@ -7,6 +7,7 @@ export interface AuthState {
     isLoading: boolean;
     isInitializing: boolean;
     error: string | null;
+    currentInitializationRequestId: string | null;
 }
 
 export interface LoginCredentials {
