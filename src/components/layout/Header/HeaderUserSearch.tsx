@@ -3,11 +3,13 @@ import { useSearchParams } from 'react-router';
 
 import { useGitHubUserSearch } from 'hooks/useGitHubUserSearch';
 
+import ClearIcon from '@mui/icons-material/Clear';
 import SearchIcon from '@mui/icons-material/Search';
 import {
     Autocomplete,
     Avatar,
     CircularProgress,
+    IconButton,
     Stack,
     TextField,
     Typography,
@@ -19,7 +21,6 @@ const MIN_SEARCH_LENGTH = 2;
 const SCROLL_THRESHOLD = 40;
 
 export const HeaderUserSearch = () => {
-    const [isOpen, setIsOpen] = useState(false);
     const {
         searchQuery,
         setSearchQuery,
@@ -34,6 +35,11 @@ export const HeaderUserSearch = () => {
     const [searchParams, setSearchParams] = useSearchParams();
 
     const listboxRef = useRef<HTMLUListElement>(null);
+
+    const [isOpen, setIsOpen] = useState(() => {
+        const initialSearch = searchParams.get('search') ?? '';
+        return initialSearch.trim().length >= MIN_SEARCH_LENGTH;
+    });
 
     const canOpen = searchQuery.trim().length >= MIN_SEARCH_LENGTH;
     const isDropdownOpen = isOpen && canOpen;
@@ -86,6 +92,8 @@ export const HeaderUserSearch = () => {
     const handleSearchInputChange = (value: string) => {
         setSearchQuery(value);
 
+        setIsOpen(value.trim().length >= MIN_SEARCH_LENGTH);
+
         setSearchParams(
             (previousParams) => {
                 const nextParams = new URLSearchParams(previousParams);
@@ -101,7 +109,7 @@ export const HeaderUserSearch = () => {
             { replace: true },
         );
     };
-    const handleUserSelect = (selectedUser: GitHubUser | string | null) => {
+    const handleUserSelect = (selectedUser: GitHubUser | null) => {
         if (!selectedUser) {
             return;
         }
@@ -111,8 +119,9 @@ export const HeaderUserSearch = () => {
 
     return (
         <Stack width={{ xs: 180, sm: 260, md: 360 }}>
-            <Autocomplete<GitHubUser, false, false, true>
-                freeSolo
+            <Autocomplete<GitHubUser>
+                clearOnBlur={false}
+                forcePopupIcon={false}
                 options={searchResults}
                 inputValue={searchQuery}
                 loading={isSearching || isLoadingMore}
@@ -121,14 +130,12 @@ export const HeaderUserSearch = () => {
                 onClose={(_, reason) => {
                     if (reason === 'escape') {
                         handleSearchInputChange('');
-                    } else {
-                        setIsOpen(false);
                     }
+
+                    setIsOpen(false);
                 }}
                 filterOptions={(options) => options}
-                getOptionLabel={(option) =>
-                    typeof option === 'string' ? option : option.login
-                }
+                getOptionLabel={(option) => option.login}
                 onChange={(_, selectedUser) => handleUserSelect(selectedUser)}
                 isOptionEqualToValue={(option, value) => option.id === value.id}
                 onInputChange={(_, value, reason) => {
@@ -171,6 +178,20 @@ export const HeaderUserSearch = () => {
                                                 color="inherit"
                                                 size={18}
                                             />
+                                        )}
+                                        {searchQuery && (
+                                            <IconButton
+                                                aria-label="Clear search"
+                                                onMouseDown={(event) =>
+                                                    event.preventDefault()
+                                                }
+                                                onClick={() =>
+                                                    handleSearchInputChange('')
+                                                }
+                                                size="small"
+                                            >
+                                                <ClearIcon fontSize="small" />
+                                            </IconButton>
                                         )}
                                         {params.InputProps.endAdornment}
                                     </>
