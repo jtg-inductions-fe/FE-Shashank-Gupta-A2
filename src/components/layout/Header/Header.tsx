@@ -128,6 +128,15 @@ export const Header = () => {
                             >
                                 <MenuItem disabled>{user?.login}</MenuItem>
                                 <Divider />
+                                {user && (
+                                    <MenuItem
+                                        component={RouterLink}
+                                        to={`/${encodeURIComponent(user.login)}`}
+                                        onClick={handleMenuClose}
+                                    >
+                                        Profile
+                                    </MenuItem>
+                                )}
                                 <MenuItem onClick={handleLogout}>
                                     Logout
                                 </MenuItem>

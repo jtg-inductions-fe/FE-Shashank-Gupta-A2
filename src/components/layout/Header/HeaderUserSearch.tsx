@@ -1,5 +1,5 @@
 import { type UIEvent, useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 
 import ClearIcon from '@mui/icons-material/Clear';
 import SearchIcon from '@mui/icons-material/Search';
@@ -20,6 +20,8 @@ const MIN_SEARCH_LENGTH = 2;
 const SCROLL_THRESHOLD = 40;
 
 export const HeaderUserSearch = () => {
+    const navigate = useNavigate();
+
     const {
         searchQuery,
         setSearchQuery,
@@ -114,6 +116,7 @@ export const HeaderUserSearch = () => {
         }
 
         handleSearchInputChange('');
+        void navigate(`/${encodeURIComponent(selectedUser.login)}`);
     };
 
     return (
