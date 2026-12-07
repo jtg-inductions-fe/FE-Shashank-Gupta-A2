@@ -72,17 +72,19 @@ export const UserDetailsPage = () => {
         );
     }
 
-    const blogUrl = profile.blog
-        ? profile.blog.startsWith('http://') ||
-          profile.blog.startsWith('https://')
-            ? profile.blog
-            : `https://${profile.blog}`
+    const blogUrl = profile.blog?.trim()
+        ? /^https?:\/\//i.test(profile.blog.trim())
+            ? profile.blog.trim()
+            : `https://${profile.blog.trim()}`
         : null;
 
     const stats = [
         { label: 'Followers', value: profile.followers ?? 0 },
         { label: 'Following', value: profile.following ?? 0 },
-        { label: 'Public repositories', value: profile.public_repos ?? 0 },
+        {
+            label: 'Public repositories',
+            value: profile.public_repos ?? 'Unavailable',
+        },
         ...(isOwnProfile
             ? [
                   {
