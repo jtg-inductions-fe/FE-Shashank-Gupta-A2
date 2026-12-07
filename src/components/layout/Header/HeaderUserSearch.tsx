@@ -1,15 +1,13 @@
-import { type UIEvent, useEffect, useRef } from 'react';
+import { type UIEvent, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { useGitHubUserSearch } from 'hooks/useGitHubUserSearch';
 
-import { Close } from '@mui/icons-material';
 import SearchIcon from '@mui/icons-material/Search';
 import {
     Autocomplete,
     Avatar,
     CircularProgress,
-    ClickAwayListener,
     Stack,
     TextField,
     Typography,
@@ -21,6 +19,7 @@ const MIN_SEARCH_LENGTH = 2;
 const SCROLL_THRESHOLD = 40;
 
 export const HeaderUserSearch = () => {
+    const [isOpen, setIsOpen] = useState(false);
     const {
         searchQuery,
         setSearchQuery,
@@ -37,12 +36,13 @@ export const HeaderUserSearch = () => {
     const listboxRef = useRef<HTMLUListElement>(null);
 
     const canOpen = searchQuery.trim().length >= MIN_SEARCH_LENGTH;
+    const isDropdownOpen = isOpen && canOpen;
 
     useEffect(() => {
         const listbox = listboxRef.current;
 
         if (
-            !canOpen ||
+            !isDropdownOpen ||
             !listbox ||
             isSearching ||
             isLoadingMore ||
@@ -59,7 +59,7 @@ export const HeaderUserSearch = () => {
             void loadMoreUsers();
         }
     }, [
-        canOpen,
+        isDropdownOpen,
         hasMore,
         isLoadingMore,
         isSearching,
@@ -101,115 +101,114 @@ export const HeaderUserSearch = () => {
             { replace: true },
         );
     };
-    const handleUserSelect = (selectedUser: GitHubUser | null) => {
+    const handleUserSelect = (selectedUser: GitHubUser | string | null) => {
         if (!selectedUser) {
             return;
         }
 
-        setSearchQuery('');
+        handleSearchInputChange('');
     };
 
     return (
-        <ClickAwayListener onClickAway={() => handleSearchInputChange('')}>
-            <Stack width={{ xs: 180, sm: 260, md: 360 }}>
-                <Autocomplete<GitHubUser>
-                    options={searchResults}
-                    clearIcon={searchQuery ? <Close /> : null}
-                    popupIcon={null}
-                    inputValue={searchQuery}
-                    loading={isSearching || isLoadingMore}
-                    open={canOpen}
-                    onClose={() => setSearchQuery('')}
-                    filterOptions={(options) => options}
-                    getOptionLabel={(option) => option.login}
-                    onChange={(_, selectedUser) =>
-                        handleUserSelect(selectedUser)
+        <Stack width={{ xs: 180, sm: 260, md: 360 }}>
+            <Autocomplete<GitHubUser, false, false, true>
+                freeSolo
+                options={searchResults}
+                inputValue={searchQuery}
+                loading={isSearching || isLoadingMore}
+                open={isOpen && isDropdownOpen}
+                onOpen={() => setIsOpen(true)}
+                onClose={(_, reason) => {
+                    if (reason === 'escape') {
+                        handleSearchInputChange('');
+                    } else {
+                        setIsOpen(false);
                     }
-                    isOptionEqualToValue={(option, value) =>
-                        option.id === value.id
+                }}
+                filterOptions={(options) => options}
+                getOptionLabel={(option) =>
+                    typeof option === 'string' ? option : option.login
+                }
+                onChange={(_, selectedUser) => handleUserSelect(selectedUser)}
+                isOptionEqualToValue={(option, value) => option.id === value.id}
+                onInputChange={(_, value, reason) => {
+                    if (reason === 'input' || reason === 'clear') {
+                        handleSearchInputChange(value);
                     }
-                    onInputChange={(_, value, reason) => {
-                        if (reason === 'input' || reason === 'clear') {
-                            handleSearchInputChange(value);
-                        }
-                    }}
-                    noOptionsText={
-                        searchQuery.trim().length < MIN_SEARCH_LENGTH
-                            ? `Enter at least ${MIN_SEARCH_LENGTH} characters`
-                            : (searchError ?? 'No GitHub users found')
-                    }
-                    loadingText="Searching GitHub users..."
-                    slotProps={{
-                        listbox: {
-                            ref: listboxRef,
-                            onScroll: handleListboxScroll,
-                        },
-                    }}
-                    renderInput={(params) => (
-                        <TextField
-                            {...params}
-                            placeholder="Search GitHub users..."
-                            size="small"
-                            error={Boolean(searchError)}
-                            helperText={searchError}
-                            slotProps={{
-                                input: {
-                                    ...params.InputProps,
-                                    startAdornment: (
-                                        <>
-                                            <SearchIcon color="action" />
-                                            {params.InputProps.startAdornment}
-                                        </>
-                                    ),
-                                    endAdornment: (
-                                        <>
-                                            {(isSearching || isLoadingMore) && (
-                                                <CircularProgress
-                                                    color="inherit"
-                                                    size={18}
-                                                />
-                                            )}
-                                            {params.InputProps.endAdornment}
-                                        </>
-                                    ),
-                                },
-                            }}
-                        />
-                    )}
-                    renderOption={(props, option) => (
-                        <Stack
-                            component="li"
-                            {...props}
-                            direction="row"
-                            alignItems="center"
-                            spacing={2}
-                        >
-                            <Avatar
-                                src={option.avatar_url}
-                                alt={option.login}
-                            />
-                            <Stack>
-                                <Typography variant="body2" fontWeight={500}>
-                                    {option.name || option.login}
-                                </Typography>
-                                <Typography
-                                    variant="body2"
-                                    color="text.secondary"
-                                    fontWeight={300}
-                                >
-                                    @{option.login}
-                                </Typography>
-                            </Stack>
-                        </Stack>
-                    )}
-                />
-
-                {isLoadingMore && (
-                    <Typography variant="caption" color="text.secondary">
-                        Loading more users...
-                    </Typography>
+                }}
+                noOptionsText={
+                    searchQuery.trim().length < MIN_SEARCH_LENGTH
+                        ? `Enter at least ${MIN_SEARCH_LENGTH} characters`
+                        : (searchError ?? 'No GitHub users found')
+                }
+                loadingText="Searching GitHub users..."
+                slotProps={{
+                    listbox: {
+                        ref: listboxRef,
+                        onScroll: handleListboxScroll,
+                    },
+                }}
+                renderInput={(params) => (
+                    <TextField
+                        {...params}
+                        placeholder="Search GitHub users..."
+                        size="small"
+                        error={Boolean(searchError)}
+                        helperText={searchError}
+                        slotProps={{
+                            input: {
+                                ...params.InputProps,
+                                startAdornment: (
+                                    <>
+                                        <SearchIcon color="action" />
+                                        {params.InputProps.startAdornment}
+                                    </>
+                                ),
+                                endAdornment: (
+                                    <>
+                                        {(isSearching || isLoadingMore) && (
+                                            <CircularProgress
+                                                color="inherit"
+                                                size={18}
+                                            />
+                                        )}
+                                        {params.InputProps.endAdornment}
+                                    </>
+                                ),
+                            },
+                        }}
+                    />
                 )}
-            </Stack>
-        </ClickAwayListener>
+                renderOption={(props, option) => (
+                    <Stack
+                        component="li"
+                        {...props}
+                        direction="row"
+                        alignItems="center"
+                        spacing={2}
+                    >
+                        <Avatar src={option.avatar_url} alt={option.login} />
+                        <Stack>
+                            <Typography variant="body2" fontWeight={500}>
+                                {option.name || option.login}
+                            </Typography>
+                            <Typography
+                                variant="body2"
+                                color="text.secondary"
+                                fontWeight={300}
+                            >
+                                @{option.login}
+                            </Typography>
+                        </Stack>
+                    </Stack>
+                )}
+            />
+
+            {isLoadingMore && (
+                <Typography variant="caption" color="text.secondary">
+                    Loading more users...
+                </Typography>
+            )}
+        </Stack>
     );
 };
