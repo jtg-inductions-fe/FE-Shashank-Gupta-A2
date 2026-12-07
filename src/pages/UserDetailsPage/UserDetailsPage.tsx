@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useParams } from 'react-router';
 
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
@@ -20,22 +20,21 @@ import {
     Typography,
 } from '@mui/material';
 
-import { GitHubApiError, githubFetch } from '@services';
-
 import { MESSAGES } from '@constant';
-import { useAppSelector } from '@store/hooks';
-import type { GitHubUser } from '@types';
+import { useAppDispatch, useAppSelector } from '@store/hooks';
+import { fetchUserProfile } from '@store/thunks';
 
 export const UserDetailsPage = () => {
     const { username } = useParams();
+    const dispatch = useAppDispatch();
     const {
         isAuthenticated,
         token,
         user: authenticatedUser,
     } = useAppSelector((state) => state.auth);
-    const [profile, setProfile] = useState<GitHubUser | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const { profile, isLoading, error } = useAppSelector(
+        (state) => state.userDetails,
+    );
 
     const isOwnProfile = Boolean(
         username &&
@@ -45,43 +44,8 @@ export const UserDetailsPage = () => {
     );
 
     useEffect(() => {
-        if (!username) {
-            setError(MESSAGES.unableToFetchProfile);
-            setIsLoading(false);
-            return;
-        }
-
-        const endpoint = isOwnProfile
-            ? '/user'
-            : `/users/${encodeURIComponent(username)}`;
-
-        setProfile(null);
-        setError(null);
-        setIsLoading(true);
-
-        void githubFetch<GitHubUser>(
-            endpoint,
-            isOwnProfile ? (token ?? undefined) : undefined,
-        )
-            .then((userProfile) => {
-                setProfile(userProfile);
-            })
-            .catch((requestError: unknown) => {
-                setError(
-                    requestError instanceof GitHubApiError &&
-                        requestError.status === 404
-                        ? `No GitHub user found with username "${username}".`
-                        : requestError instanceof Error
-                          ? requestError.message
-                          : MESSAGES.unableToFetchProfile,
-                );
-            })
-            .finally(() => {
-                setIsLoading(false);
-            });
-
-        return () => {};
-    }, [isOwnProfile, token, username]);
+        void dispatch(fetchUserProfile(username));
+    }, [dispatch, isOwnProfile, token, username]);
 
     if (isLoading) {
         return (
