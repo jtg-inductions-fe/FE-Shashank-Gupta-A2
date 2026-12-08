@@ -32,9 +32,13 @@ export const UserDetailsPage = () => {
         token,
         user: authenticatedUser,
     } = useAppSelector((state) => state.auth);
-    const { profile, isLoading, error } = useAppSelector(
+    const { profile, isLoading, error, requestedUsername } = useAppSelector(
         (state) => state.userDetails,
     );
+
+    const isStaleUser =
+        Boolean(username) &&
+        requestedUsername?.toLowerCase() !== username?.toLowerCase();
 
     const isOwnProfile = Boolean(
         username &&
@@ -47,19 +51,6 @@ export const UserDetailsPage = () => {
         void dispatch(fetchUserProfile(username));
     }, [dispatch, isOwnProfile, token, username]);
 
-    if (isLoading) {
-        return (
-            <Container maxWidth="sm">
-                <Stack alignItems="center" paddingY={10} spacing={2}>
-                    <CircularProgress aria-label="Loading profile" size={36} />
-                    <Typography color="text.secondary">
-                        Loading profile...
-                    </Typography>
-                </Stack>
-            </Container>
-        );
-    }
-
     if (error || !profile) {
         return (
             <Container maxWidth="sm">
@@ -67,6 +58,19 @@ export const UserDetailsPage = () => {
                     <Alert severity="error">
                         {error ?? MESSAGES.unableToFetchProfile}
                     </Alert>
+                </Stack>
+            </Container>
+        );
+    }
+
+    if (isLoading || isStaleUser) {
+        return (
+            <Container maxWidth="sm">
+                <Stack alignItems="center" paddingY={10} spacing={2}>
+                    <CircularProgress aria-label="Loading profile" size={36} />
+                    <Typography color="text.secondary">
+                        Loading profile...
+                    </Typography>
                 </Stack>
             </Container>
         );
