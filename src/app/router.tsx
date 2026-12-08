@@ -5,7 +5,7 @@ import { ProtectedRoute } from '@components/common/route-guards/ProtectedRoute';
 import { RouteErrorHandler } from '@components/ErrorHandler';
 import { Layout } from '@components/layout';
 import { HomePage } from '@pages/HomePage';
-import { LoginPage } from '@pages/login-page/LoginPage';
+import { LoginPage } from '@pages/LoginPage/LoginPage';
 import { NotFoundPage } from '@pages/NotFoundPage';
 
 import { Root } from './Root';
