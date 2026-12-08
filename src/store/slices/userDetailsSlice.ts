@@ -2,12 +2,14 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { UserDetailsState } from '@types';
 
+import { logout } from './authSlice';
+
 import { MESSAGES } from '@constant';
 import { fetchUserProfile } from '@store/thunks';
 
 const initialState: UserDetailsState = {
     profile: null,
-    isLoading: false,
+    isLoading: true,
     error: null,
     currentRequestId: null,
 };
@@ -18,6 +20,7 @@ const userDetailsSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder
+            .addCase(logout, () => initialState)
             .addCase(fetchUserProfile.pending, (state, action) => {
                 state.profile = null;
                 state.isLoading = true;
