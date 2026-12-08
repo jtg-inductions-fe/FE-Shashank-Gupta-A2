@@ -51,18 +51,6 @@ export const UserDetailsPage = () => {
         void dispatch(fetchUserProfile(username));
     }, [dispatch, isOwnProfile, token, username]);
 
-    if (error || !profile) {
-        return (
-            <Container maxWidth="sm">
-                <Stack paddingY={6}>
-                    <Alert severity="error">
-                        {error ?? MESSAGES.unableToFetchProfile}
-                    </Alert>
-                </Stack>
-            </Container>
-        );
-    }
-
     if (isLoading || isStaleUser) {
         return (
             <Container maxWidth="sm">
@@ -71,6 +59,18 @@ export const UserDetailsPage = () => {
                     <Typography color="text.secondary">
                         Loading profile...
                     </Typography>
+                </Stack>
+            </Container>
+        );
+    }
+
+    if (error || !profile) {
+        return (
+            <Container maxWidth="sm">
+                <Stack paddingY={6}>
+                    <Alert severity="error">
+                        {error ?? MESSAGES.unableToFetchProfile}
+                    </Alert>
                 </Stack>
             </Container>
         );

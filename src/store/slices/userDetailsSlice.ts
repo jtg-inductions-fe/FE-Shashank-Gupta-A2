@@ -12,6 +12,7 @@ const initialState: UserDetailsState = {
     profile: null,
     isLoading: true,
     error: null,
+    currentRequestId: null,
 };
 
 const userDetailsSlice = createSlice({
@@ -26,21 +27,31 @@ const userDetailsSlice = createSlice({
                 state.profile = null;
                 state.isLoading = true;
                 state.error = null;
+                state.currentRequestId = action.meta.requestId;
             })
             .addCase(fetchUserProfile.fulfilled, (state, action) => {
-                if (state.requestedUsername !== action.meta.arg) return;
+                if (state.currentRequestId !== action.meta.requestId) {
+                    return;
+                }
+
+                if (state.requestedUsername !== action.meta.arg) {
+                    return;
+                }
 
                 state.profile = action.payload;
                 state.isLoading = false;
             })
             .addCase(fetchUserProfile.rejected, (state, action) => {
+                if (state.currentRequestId !== action.meta.requestId) {
+                    return;
+                }
+
                 if (state.requestedUsername !== action.meta.arg) {
                     return;
                 }
 
                 state.isLoading = false;
                 state.error = action.payload ?? MESSAGES.unableToFetchProfile;
-                state.requestedUsername = null;
             });
     },
 });

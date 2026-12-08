@@ -7,6 +7,7 @@ export interface UserDetailsState {
     profile: GitHubUser | null;
     isLoading: boolean;
     error: string | null;
+    currentRequestId: string | null;
 }
 
 export type UserDetailsThunkConfig = {
