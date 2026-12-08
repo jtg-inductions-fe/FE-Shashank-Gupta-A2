@@ -92,7 +92,7 @@ export const UserDetailsPage = () => {
                       value:
                           profile.total_private_repos ??
                           profile.owned_private_repos ??
-                          0,
+                          'Unavailable',
                   },
               ]
             : []),
