@@ -1,6 +1,6 @@
 import { MESSAGES } from '@constant';
 
-const BASE_URL = import.meta.env.VITE_GITHUB_API_BASE_URL;
+const BASE_URL = 'https://api.github.com';
 
 export class GitHubApiError extends Error {
     constructor(

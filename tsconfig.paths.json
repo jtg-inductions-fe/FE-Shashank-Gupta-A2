@@ -11,7 +11,9 @@
             "@app/*": ["app/*"],
             "@components/*": ["components/*"],
             "@pages/*": ["pages/*"],
-            "@store/*": ["store/*"]
+            "@store": ["store/store"],
+            "@store/*": ["store/*"],
+            "@hooks": ["hooks"]
         }
     }
 }

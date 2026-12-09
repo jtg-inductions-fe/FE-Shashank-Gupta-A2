@@ -6,7 +6,7 @@ import { Provider } from 'react-redux';
 import { router } from '@app/router';
 import { ErrorHandler } from '@components/ErrorHandler';
 
-import { store } from './store/store';
+import { store } from '@store';
 
 const rootElement = document.getElementById('root') as HTMLElement;
 

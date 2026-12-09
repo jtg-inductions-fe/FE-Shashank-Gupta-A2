@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from 'react-router';
 
 import { ROUTES } from '@constant';
-import { useAppSelector } from '@store/hooks';
+import { useAppSelector } from '@hooks';
 
 export const GuestRoute = () => {
     const { isAuthenticated, isInitializing } = useAppSelector(

@@ -1,7 +1,7 @@
 import { removeToken } from '@utils';
 
-import { logout } from '@store/slices/authSlice';
-import type { AppThunk } from '@store/store';
+import type { AppThunk } from '@store';
+import { logout } from '@store/slices';
 
 const logoutUser = (): AppThunk => (dispatch) => {
     removeToken();

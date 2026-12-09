@@ -1,4 +1,4 @@
-const TOKEN_KEY = import.meta.env.VITE_GITHUB_TOKEN_KEY;
+const TOKEN_KEY = 'github_token';
 
 export const getStoredToken = (): string | null =>
     localStorage.getItem(TOKEN_KEY);

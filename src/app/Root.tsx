@@ -5,8 +5,8 @@ import { CssBaseline, ThemeProvider } from '@mui/material';
 
 import { theme } from '@theme';
 
-import { useAppDispatch } from '@store/hooks';
-import { initializeAuth } from '@store/thunks/authThunks';
+import { useAppDispatch } from '@hooks';
+import { initializeAuth } from '@store/thunks';
 
 export const Root = () => {
     const dispatch = useAppDispatch();

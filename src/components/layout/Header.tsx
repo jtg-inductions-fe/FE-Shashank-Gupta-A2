@@ -1,13 +1,14 @@
 import { type MouseEvent, useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 
-import GitHubIcon from '@mui/icons-material/GitHub';
+import { GitHub } from '@mui/icons-material';
 import {
     AppBar,
     Avatar,
     Button,
     Divider,
     IconButton,
+    Link as MuiLink,
     Menu,
     MenuItem,
     Skeleton,
@@ -19,8 +20,8 @@ import {
 import { removeToken } from '@utils';
 
 import { NAVIGATION_ITEMS, ROUTES } from '@constant';
-import { useAppDispatch, useAppSelector } from '@store/hooks';
-import { logout } from '@store/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '@hooks';
+import { logout } from '@store/slices';
 
 export const Header = () => {
     const dispatch = useAppDispatch();
@@ -55,25 +56,24 @@ export const Header = () => {
                     width="100%"
                 >
                     <Stack direction="row" alignItems="center" spacing={2}>
-                        <RouterLink
+                        <MuiLink
+                            component={RouterLink}
                             to={ROUTES.HOME}
-                            style={{
-                                color: 'inherit',
-                                textDecoration: 'none',
-                            }}
+                            color="inherit"
+                            underline="none"
                         >
                             <Stack
                                 direction="row"
                                 alignItems="center"
                                 spacing={1}
                             >
-                                <GitHubIcon aria-hidden="true" />
+                                <GitHub aria-hidden="true" />
 
                                 <Typography variant="body2">
                                     GitHub Explorer
                                 </Typography>
                             </Stack>
-                        </RouterLink>
+                        </MuiLink>
 
                         <Stack direction="row" alignItems="center" spacing={1}>
                             {NAVIGATION_ITEMS.map((item) => (

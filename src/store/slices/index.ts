@@ -1,1 +1,1 @@
-export { authReducer, logout } from './authSlice';
+export { authReducer, logout } from './auth';

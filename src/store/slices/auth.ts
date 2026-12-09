@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import { MESSAGES } from '@constant';
-import { initializeAuth, login } from '@store/thunks/authThunks';
+import { initializeAuth, login } from '@store/thunks';
 import type { AuthState } from '@types';
 
 const initialState: AuthState = {

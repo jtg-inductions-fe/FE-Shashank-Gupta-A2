@@ -1,2 +1,2 @@
-export { initializeAuth, login } from './authThunks';
-export { logoutUser } from './logoutThunk';
+export { initializeAuth, login } from './auth';
+export { logoutUser } from './logout';
