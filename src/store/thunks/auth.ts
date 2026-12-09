@@ -14,20 +14,33 @@ import type {
 const login = createAsyncThunk<AuthResponse, LoginCredentials, AuthThunkConfig>(
     'auth/login',
     async ({ username, token }, { rejectWithValue }) => {
+        const previousToken = getStoredToken();
+
+        const restoreToken = (): void => {
+            if (previousToken === null) {
+                removeToken();
+            } else {
+                saveToken(previousToken);
+            }
+        };
+
         try {
-            const user = await githubFetch<GitHubUser>('/user', token);
+            saveToken(token);
+
+            const user = await githubFetch<GitHubUser>('/user');
 
             if (user.login.toLowerCase() !== username.trim().toLowerCase()) {
+                restoreToken();
                 return rejectWithValue(MESSAGES.invalidUsernamePat);
             }
-
-            saveToken(token);
 
             return {
                 user,
                 token,
             };
         } catch (error) {
+            restoreToken();
+
             if (error instanceof GitHubApiError && error.status === 401) {
                 return rejectWithValue(MESSAGES.invalidUsernamePat);
             }
@@ -49,7 +62,7 @@ const initializeAuth = createAsyncThunk<
     }
 
     try {
-        const user = await githubFetch<GitHubUser>('/user', token);
+        const user = await githubFetch<GitHubUser>('/user');
 
         return {
             user,

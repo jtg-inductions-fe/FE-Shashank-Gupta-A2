@@ -1,3 +1,5 @@
+import { getStoredToken } from '@utils';
+
 import { MESSAGES } from '@constant';
 
 const BASE_URL = 'https://api.github.com';
@@ -14,10 +16,10 @@ export class GitHubApiError extends Error {
 
 export const githubFetch = async <T>(
     endpoint: string,
-    token?: string,
     options: RequestInit = {},
 ): Promise<T> => {
     const headers = new Headers(options.headers);
+    const token = getStoredToken();
 
     headers.set('Accept', 'application/vnd.github+json');
 
