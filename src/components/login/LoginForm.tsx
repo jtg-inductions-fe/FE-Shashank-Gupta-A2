@@ -1,27 +1,37 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
+import { Button, Stack, TextField, Typography } from '@mui/material';
 
-import { ROUTES } from '@constant';
-import { useAppDispatch, useAuth } from '@hooks';
+import { GITHUB_PAT_REGEX, MESSAGES, ROUTES } from '@constant';
+import { useAppDispatch, useAuth, useNotification } from '@hooks';
 import { login } from '@store/thunks';
-
-const MIN_TOKEN_LENGTH = 8;
 
 export const LoginForm = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+    const { showNotification } = useNotification();
 
     const { isLoading, error } = useAuth();
 
     const [username, setUsername] = useState('');
     const [token, setToken] = useState('');
 
-    const isTokenInvalid = token.length > 0 && token.length < MIN_TOKEN_LENGTH;
+    const isTokenInvalid = token.length > 0 && !GITHUB_PAT_REGEX.test(token);
+
+    useEffect(() => {
+        if (error) {
+            showNotification(error, 'error');
+        }
+    }, [error, showNotification]);
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
+        if (!GITHUB_PAT_REGEX.test(token)) {
+            showNotification(MESSAGES.invalidPatFormat, 'error');
+            return;
+        }
 
         try {
             await dispatch(login({ username, token })).unwrap();
@@ -41,8 +51,6 @@ export const LoginForm = () => {
                 Login with GitHub
             </Typography>
 
-            {error && <Alert severity="error">{error}</Alert>}
-
             <TextField
                 label="GitHub Username"
                 value={username}
@@ -61,16 +69,7 @@ export const LoginForm = () => {
                 fullWidth
                 autoComplete="off"
                 error={isTokenInvalid}
-                helperText={
-                    isTokenInvalid
-                        ? `Token must be at least ${MIN_TOKEN_LENGTH} characters long.`
-                        : ''
-                }
-                slotProps={{
-                    htmlInput: {
-                        minLength: MIN_TOKEN_LENGTH,
-                    },
-                }}
+                helperText={isTokenInvalid ? MESSAGES.invalidPatFormat : ''}
             />
 
             <Button

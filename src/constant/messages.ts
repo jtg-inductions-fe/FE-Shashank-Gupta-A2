@@ -3,6 +3,8 @@ export const MESSAGES = {
     cannotDisplayPage: "We're unable to display this page.",
     reload: 'Reload application',
     invalidUsernamePat: 'Invalid username or Personal Access Token',
+    invalidPatFormat:
+        'Invalid GitHub PAT format. Use a classic or fine-grained token.',
     unableToRestoreSession: 'Unable to restore the session',
     unableToAuthenticate:
         'Unable to authenticate with GitHub. Please try again.',

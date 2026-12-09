@@ -3,6 +3,7 @@ import { Outlet } from 'react-router';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';
 
+import { NotificationProvider } from '@components/common/Notification';
 import { theme } from '@theme';
 
 import { useAppDispatch } from '@hooks';
@@ -18,7 +19,9 @@ export const Root = () => {
     return (
         <ThemeProvider theme={theme}>
             <CssBaseline />
-            <Outlet />
+            <NotificationProvider>
+                <Outlet />
+            </NotificationProvider>
         </ThemeProvider>
     );
 };
