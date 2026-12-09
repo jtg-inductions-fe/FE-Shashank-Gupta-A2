@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
 
 import { ROUTES } from '@constant';
-import { useAppDispatch, useAppSelector } from '@hooks';
+import { useAppDispatch, useAuth } from '@hooks';
 import { login } from '@store/thunks';
 
 const MIN_TOKEN_LENGTH = 8;
@@ -13,7 +13,7 @@ export const LoginForm = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
-    const { isLoading, error } = useAppSelector((state) => state.auth);
+    const { isLoading, error } = useAuth();
 
     const [username, setUsername] = useState('');
     const [token, setToken] = useState('');

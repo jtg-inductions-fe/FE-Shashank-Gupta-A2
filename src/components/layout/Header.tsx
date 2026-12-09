@@ -20,14 +20,12 @@ import {
 import { removeToken } from '@utils';
 
 import { NAVIGATION_ITEMS, ROUTES } from '@constant';
-import { useAppDispatch, useAppSelector } from '@hooks';
+import { useAppDispatch, useAuth } from '@hooks';
 import { logout } from '@store/slices';
 
 export const Header = () => {
     const dispatch = useAppDispatch();
-    const { isAuthenticated, isInitializing, user } = useAppSelector(
-        (state) => state.auth,
-    );
+    const { isAuthenticated, isInitializing, user } = useAuth();
 
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
     const isMenuOpen = Boolean(anchorEl);
