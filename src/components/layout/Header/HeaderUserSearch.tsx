@@ -1,8 +1,6 @@
 import { type UIEvent, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
-import { useGitHubUserSearch } from 'hooks/useGitHubUserSearch';
-
 import ClearIcon from '@mui/icons-material/Clear';
 import SearchIcon from '@mui/icons-material/Search';
 import {
@@ -15,6 +13,7 @@ import {
     Typography,
 } from '@mui/material';
 
+import { useGitHubUserSearch } from '@hooks';
 import type { GitHubUser } from '@types';
 
 const MIN_SEARCH_LENGTH = 2;
