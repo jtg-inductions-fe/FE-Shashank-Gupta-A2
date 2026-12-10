@@ -1,9 +1,8 @@
 import { type FormEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { Container, Stack, Typography } from '@mui/material';
+import { Button, Container, Stack, TextField, Typography } from '@mui/material';
 
-import { Button, TextField } from '@components';
 import { getApiErrorMessage, useLoginMutation } from '@services';
 
 import { GITHUB_PAT_REGEX, MESSAGES, ROUTES } from '@constant';

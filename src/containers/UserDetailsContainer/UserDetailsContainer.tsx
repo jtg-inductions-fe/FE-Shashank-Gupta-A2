@@ -6,6 +6,9 @@ import LanguageIcon from '@mui/icons-material/Language';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import {
     Alert,
+    Avatar,
+    Button,
+    Card,
     CardContent,
     CircularProgress,
     Container,
@@ -16,7 +19,6 @@ import {
     Typography,
 } from '@mui/material';
 
-import { Avatar, Button, Card } from '@components';
 import { getApiErrorMessage, useGetGitHubUserQuery } from '@services';
 
 import type { ProfileStatistic } from './UserDetailsContainer.types';

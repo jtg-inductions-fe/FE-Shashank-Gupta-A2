@@ -4,8 +4,12 @@ import { Link as RouterLink } from 'react-router';
 import { GitHub } from '@mui/icons-material';
 import {
     AppBar,
+    Avatar,
+    Button,
     Divider,
+    IconButton,
     Link as MuiLink,
+    Menu,
     MenuItem,
     Skeleton,
     Stack,
@@ -13,7 +17,6 @@ import {
     Typography,
 } from '@mui/material';
 
-import { Avatar, Button, IconButton, Menu } from '@components';
 import { githubApi } from '@services';
 import { removeToken } from '@utils';
 
