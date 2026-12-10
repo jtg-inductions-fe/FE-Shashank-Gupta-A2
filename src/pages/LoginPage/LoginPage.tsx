@@ -1,3 +1,3 @@
-import { LoginContainer } from '../../containers/LoginContainer';
+import { LoginContainer } from '@containers/LoginContainer';
 
 export const LoginPage = () => <LoginContainer />;

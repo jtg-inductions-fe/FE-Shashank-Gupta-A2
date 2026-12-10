@@ -13,13 +13,12 @@ import {
     Typography,
 } from '@mui/material';
 
+import { Avatar, Button, IconButton, Menu } from '@components';
 import { githubApi } from '@services';
 import { removeToken } from '@utils';
 
-import { Avatar, Button, IconButton, Menu } from '../../components';
-import { HeaderUserSearchContainer } from '../HeaderUserSearchContainer';
-
 import { NAVIGATION_ITEMS, ROUTES } from '@constant';
+import { HeaderUserSearchContainer } from '@containers/HeaderUserSearchContainer';
 import { useAppDispatch, useAuth } from '@hooks';
 
 export const HeaderContainer = () => {

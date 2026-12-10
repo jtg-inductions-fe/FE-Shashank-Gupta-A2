@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router';
 
-import { HeaderContainer } from '../../containers/HeaderContainer';
+import { HeaderContainer } from '@containers/HeaderContainer';
 
 export const Layout = () => (
     <>

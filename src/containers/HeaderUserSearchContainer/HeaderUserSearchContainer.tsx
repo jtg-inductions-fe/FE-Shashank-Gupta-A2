@@ -5,7 +5,7 @@ import ClearIcon from '@mui/icons-material/Clear';
 import SearchIcon from '@mui/icons-material/Search';
 import { CircularProgress, Stack, Typography } from '@mui/material';
 
-import { Autocomplete, Avatar, IconButton, TextField } from '../../components';
+import { Autocomplete, Avatar, IconButton, TextField } from '@components';
 
 import { useGitHubUserSearch } from '@hooks';
 import type { GitHubUser } from '@types';

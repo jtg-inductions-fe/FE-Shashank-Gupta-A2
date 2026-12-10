@@ -1,3 +1,3 @@
-import { NotFoundContainer } from '../../containers/NotFoundContainer';
+import { NotFoundContainer } from '@containers/NotFoundContainer';
 
 export const NotFoundPage = () => <NotFoundContainer />;

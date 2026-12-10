@@ -1,3 +1,3 @@
-import { UserDetailsContainer } from '../../containers/UserDetailsContainer';
+import { UserDetailsContainer } from '@containers/UserDetailsContainer';
 
 export const UserDetailsPage = () => <UserDetailsContainer />;

@@ -3,9 +3,8 @@ import { useNavigate } from 'react-router';
 
 import { Container, Stack, Typography } from '@mui/material';
 
+import { Button, TextField } from '@components';
 import { getApiErrorMessage, useLoginMutation } from '@services';
-
-import { Button, TextField } from '../../components';
 
 import { GITHUB_PAT_REGEX, MESSAGES, ROUTES } from '@constant';
 import { useAuth, useNotification } from '@hooks';

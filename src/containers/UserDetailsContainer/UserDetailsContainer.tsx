@@ -16,10 +16,10 @@ import {
     Typography,
 } from '@mui/material';
 
+import { Avatar, Button, Card } from '@components';
 import { getApiErrorMessage, useGetGitHubUserQuery } from '@services';
 
 import type { ProfileStatistic } from './UserDetailsContainer.types';
-import { Avatar, Button, Card } from '../../components';
 
 import { MESSAGES } from '@constant';
 import { useAuth } from '@hooks';
