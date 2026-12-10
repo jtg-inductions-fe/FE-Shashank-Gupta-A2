@@ -61,7 +61,6 @@ export const NotificationProvider = ({
                         onClose={handleClose}
                         severity={notification.severity}
                         variant="filled"
-                        sx={{ width: '100%' }}
                     >
                         {notification.message}
                     </Alert>

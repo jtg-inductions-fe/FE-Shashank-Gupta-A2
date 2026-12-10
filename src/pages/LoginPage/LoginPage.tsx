@@ -1,11 +1,3 @@
-import { Container, Stack } from '@mui/material';
+import { LoginContainer } from '../../containers/LoginContainer';
 
-import { LoginForm } from '@components/login/LoginForm';
-
-export const LoginPage = () => (
-    <Container maxWidth="sm">
-        <Stack paddingY={6}>
-            <LoginForm />
-        </Stack>
-    </Container>
-);
+export const LoginPage = () => <LoginContainer />;

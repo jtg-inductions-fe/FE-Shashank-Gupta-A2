@@ -3,15 +3,9 @@ import { useNavigate, useSearchParams } from 'react-router';
 
 import ClearIcon from '@mui/icons-material/Clear';
 import SearchIcon from '@mui/icons-material/Search';
-import {
-    Autocomplete,
-    Avatar,
-    CircularProgress,
-    IconButton,
-    Stack,
-    TextField,
-    Typography,
-} from '@mui/material';
+import { CircularProgress, Stack, Typography } from '@mui/material';
+
+import { Autocomplete, Avatar, IconButton, TextField } from '../../components';
 
 import { useGitHubUserSearch } from '@hooks';
 import type { GitHubUser } from '@types';
@@ -19,9 +13,8 @@ import type { GitHubUser } from '@types';
 const MIN_SEARCH_LENGTH = 2;
 const SCROLL_THRESHOLD = 40;
 
-export const HeaderUserSearch = () => {
+export const HeaderUserSearchContainer = () => {
     const navigate = useNavigate();
-
     const {
         searchQuery,
         setSearchQuery,
@@ -32,11 +25,8 @@ export const HeaderUserSearch = () => {
         loadMoreUsers,
         hasMore,
     } = useGitHubUserSearch();
-
     const [searchParams, setSearchParams] = useSearchParams();
-
     const listboxRef = useRef<HTMLUListElement>(null);
-
     const [isOpen, setIsOpen] = useState(() => {
         const initialSearch = searchParams.get('search') ?? '';
         return initialSearch.trim().length >= MIN_SEARCH_LENGTH;
@@ -60,9 +50,7 @@ export const HeaderUserSearch = () => {
             return;
         }
 
-        const hasScrollbar = listbox.scrollHeight > listbox.clientHeight;
-
-        if (!hasScrollbar) {
+        if (listbox.scrollHeight <= listbox.clientHeight) {
             void loadMoreUsers();
         }
     }, [
@@ -81,20 +69,14 @@ export const HeaderUserSearch = () => {
 
     const handleListboxScroll = (event: UIEvent<HTMLUListElement>) => {
         const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
-
-        const isNearBottom =
-            scrollHeight - scrollTop - clientHeight <= SCROLL_THRESHOLD;
-
-        if (isNearBottom) {
+        if (scrollHeight - scrollTop - clientHeight <= SCROLL_THRESHOLD) {
             void loadMoreUsers();
         }
     };
 
     const handleSearchInputChange = (value: string) => {
         setSearchQuery(value);
-
         setIsOpen(value.trim().length >= MIN_SEARCH_LENGTH);
-
         setSearchParams(
             (previousParams) => {
                 const nextParams = new URLSearchParams(previousParams);
@@ -110,6 +92,7 @@ export const HeaderUserSearch = () => {
             { replace: true },
         );
     };
+
     const handleUserSelect = (selectedUser: GitHubUser | null) => {
         if (!selectedUser) {
             return;
@@ -226,7 +209,6 @@ export const HeaderUserSearch = () => {
                     </Stack>
                 )}
             />
-
             {isLoadingMore && (
                 <Typography variant="caption" color="text.secondary">
                     Loading more users...

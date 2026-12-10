@@ -4,12 +4,8 @@ import { Link as RouterLink } from 'react-router';
 import { GitHub } from '@mui/icons-material';
 import {
     AppBar,
-    Avatar,
-    Button,
     Divider,
-    IconButton,
     Link as MuiLink,
-    Menu,
     MenuItem,
     Skeleton,
     Stack,
@@ -20,20 +16,19 @@ import {
 import { githubApi } from '@services';
 import { removeToken } from '@utils';
 
-import { HeaderUserSearch } from './HeaderUserSearch';
+import { Avatar, Button, IconButton, Menu } from '../../components';
+import { HeaderUserSearchContainer } from '../HeaderUserSearchContainer';
 
 import { NAVIGATION_ITEMS, ROUTES } from '@constant';
 import { useAppDispatch, useAuth } from '@hooks';
 
-export const Header = () => {
+export const HeaderContainer = () => {
     const dispatch = useAppDispatch();
     const { isAuthenticated, isInitializing, user } = useAuth();
-
-    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-
+    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const isMenuOpen = Boolean(anchorEl);
 
-    const handleAvatarClick = (event: MouseEvent<HTMLElement>) => {
+    const handleMenuOpen = (event: MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
     };
 
@@ -69,13 +64,11 @@ export const Header = () => {
                                 spacing={1}
                             >
                                 <GitHub aria-hidden="true" />
-
                                 <Typography variant="body2">
                                     GitHub Explorer
                                 </Typography>
                             </Stack>
                         </MuiLink>
-
                         <Stack direction="row" alignItems="center" spacing={1}>
                             {NAVIGATION_ITEMS.map((item) => (
                                 <Button
@@ -90,14 +83,14 @@ export const Header = () => {
                         </Stack>
                     </Stack>
 
-                    <HeaderUserSearch />
+                    <HeaderUserSearchContainer />
 
                     {isInitializing ? (
                         <Skeleton variant="circular" width={40} height={40} />
                     ) : isAuthenticated ? (
                         <>
                             <IconButton
-                                onClick={handleAvatarClick}
+                                onClick={handleMenuOpen}
                                 aria-label="Open account menu"
                                 aria-controls={
                                     isMenuOpen ? 'account-menu' : undefined
@@ -111,7 +104,6 @@ export const Header = () => {
                                     alt={user?.login ?? 'User'}
                                 />
                             </IconButton>
-
                             <Menu
                                 id="account-menu"
                                 anchorEl={anchorEl}
