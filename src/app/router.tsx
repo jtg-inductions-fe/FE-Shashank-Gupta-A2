@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 
-import { GuestRoute } from '@components/common/RouteGuards/GuestRoute';
-import { ProtectedRoute } from '@components/common/RouteGuards/ProtectedRoute';
+import { GuestRoute } from '@components/common/RouteGuards';
+import { ProtectedRoute } from '@components/common/RouteGuards';
 import { RouteErrorHandler } from '@components/ErrorHandler';
 import { Layout } from '@components/layout';
 import { HomePage } from '@pages/HomePage';
