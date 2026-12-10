@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { UserDetailsState } from '@types';
 
-import { logout } from './authSlice';
+import { logout } from './auth';
 
 import { MESSAGES } from '@constant';
 import { fetchUserProfile } from '@store/thunks';

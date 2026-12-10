@@ -21,17 +21,13 @@ import {
 } from '@mui/material';
 
 import { MESSAGES } from '@constant';
-import { useAppDispatch, useAppSelector } from '@store/hooks';
+import { useAppDispatch, useAppSelector, useAuth } from '@hooks';
 import { fetchUserProfile } from '@store/thunks';
 
 export const UserDetailsPage = () => {
     const { username } = useParams();
     const dispatch = useAppDispatch();
-    const {
-        isAuthenticated,
-        token,
-        user: authenticatedUser,
-    } = useAppSelector((state) => state.auth);
+    const { isAuthenticated, token, user: authenticatedUser } = useAuth();
     const { profile, isLoading, error, requestedUsername } = useAppSelector(
         (state) => state.userDetails,
     );

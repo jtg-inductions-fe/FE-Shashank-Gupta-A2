@@ -27,10 +27,7 @@ const fetchUserProfile = createAsyncThunk<
             : `/users/${encodeURIComponent(username)}`;
 
         try {
-            return await githubFetch<GitHubUser>(
-                endpoint,
-                isOwnProfile ? (auth.token ?? undefined) : undefined,
-            );
+            return await githubFetch<GitHubUser>(endpoint);
         } catch (requestError: unknown) {
             return rejectWithValue(
                 requestError instanceof GitHubApiError &&
