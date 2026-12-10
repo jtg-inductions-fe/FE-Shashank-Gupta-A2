@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useParams } from 'react-router';
 
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
@@ -20,21 +19,14 @@ import {
     Typography,
 } from '@mui/material';
 
+import { getApiErrorMessage, useGetGitHubUserQuery } from '@services';
+
 import { MESSAGES } from '@constant';
-import { useAppDispatch, useAppSelector, useAuth } from '@hooks';
-import { fetchUserProfile } from '@store/thunks';
+import { useAuth } from '@hooks';
 
 export const UserDetailsPage = () => {
     const { username } = useParams();
-    const dispatch = useAppDispatch();
-    const { isAuthenticated, token, user: authenticatedUser } = useAuth();
-    const { profile, isLoading, error, requestedUsername } = useAppSelector(
-        (state) => state.userDetails,
-    );
-
-    const isStaleUser =
-        Boolean(username) &&
-        requestedUsername?.toLowerCase() !== username?.toLowerCase();
+    const { isAuthenticated, user: authenticatedUser } = useAuth();
 
     const isOwnProfile = Boolean(
         username &&
@@ -43,11 +35,16 @@ export const UserDetailsPage = () => {
             username.toLowerCase() === authenticatedUser.login.toLowerCase(),
     );
 
-    useEffect(() => {
-        void dispatch(fetchUserProfile(username));
-    }, [dispatch, isOwnProfile, token, username]);
+    const {
+        data: profile,
+        isFetching,
+        error,
+    } = useGetGitHubUserQuery(
+        { username: username ?? '', isOwnProfile },
+        { skip: !username },
+    );
 
-    if (isLoading || isStaleUser) {
+    if (isFetching) {
         return (
             <Container maxWidth="sm">
                 <Stack alignItems="center" paddingY={10} spacing={2}>
@@ -61,12 +58,14 @@ export const UserDetailsPage = () => {
     }
 
     if (error || !profile) {
+        const errorMessage =
+            error && 'status' in error && error.status === 404
+                ? `No GitHub user found with username "${username}".`
+                : getApiErrorMessage(error, MESSAGES.unableToFetchProfile);
         return (
             <Container maxWidth="sm">
                 <Stack paddingY={6}>
-                    <Alert severity="error">
-                        {error ?? MESSAGES.unableToFetchProfile}
-                    </Alert>
+                    <Alert severity="error">{errorMessage}</Alert>
                 </Stack>
             </Container>
         );

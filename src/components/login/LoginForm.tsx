@@ -3,16 +3,17 @@ import { useNavigate } from 'react-router';
 
 import { Button, Stack, TextField, Typography } from '@mui/material';
 
+import { getApiErrorMessage, useLoginMutation } from '@services';
+
 import { GITHUB_PAT_REGEX, MESSAGES, ROUTES } from '@constant';
-import { useAppDispatch, useAuth, useNotification } from '@hooks';
-import { login } from '@store/thunks';
+import { useAuth, useNotification } from '@hooks';
 
 export const LoginForm = () => {
-    const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { showNotification } = useNotification();
 
-    const { isLoading, error } = useAuth();
+    const [login, { isLoading, error: loginError }] = useLoginMutation();
+    const { error: authError } = useAuth();
 
     const [username, setUsername] = useState('');
     const [token, setToken] = useState('');
@@ -20,10 +21,16 @@ export const LoginForm = () => {
     const isTokenInvalid = token.length > 0 && !GITHUB_PAT_REGEX.test(token);
 
     useEffect(() => {
+        const error = loginError ?? authError;
         if (error) {
-            showNotification(error, 'error');
+            showNotification(
+                typeof error === 'string'
+                    ? error
+                    : getApiErrorMessage(error, MESSAGES.unableToAuthenticate),
+                'error',
+            );
         }
-    }, [error, showNotification]);
+    }, [authError, loginError, showNotification]);
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -33,10 +40,10 @@ export const LoginForm = () => {
             return;
         }
 
-        try {
-            await dispatch(login({ username, token })).unwrap();
+        const result = await login({ username, token });
+        if (result.data) {
             void navigate(ROUTES.HOME);
-        } catch {}
+        }
     };
 
     return (

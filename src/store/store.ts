@@ -1,15 +1,9 @@
-import {
-    combineReducers,
-    configureStore,
-    type ThunkAction,
-    type UnknownAction,
-} from '@reduxjs/toolkit';
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
-import { authReducer, userDetailsReducer } from './slices';
+import { githubApi } from '@services';
 
 const rootReducer = combineReducers({
-    auth: authReducer,
-    userDetails: userDetailsReducer,
+    [githubApi.reducerPath]: githubApi.reducer,
 });
 
 type RootState = ReturnType<typeof rootReducer>;
@@ -18,18 +12,18 @@ const createAppStore = (preloadedState?: Partial<RootState>) =>
     configureStore({
         reducer: rootReducer,
         preloadedState,
+        middleware: (getDefaultMiddleware) =>
+            getDefaultMiddleware().concat(githubApi.middleware),
     });
 
 const store = createAppStore();
 
 type AppStore = ReturnType<typeof createAppStore>;
 type AppDispatch = AppStore['dispatch'];
-type AppThunk = ThunkAction<void, RootState, unknown, UnknownAction>;
 
 export {
     type AppDispatch,
     type AppStore,
-    type AppThunk,
     createAppStore,
     type RootState,
     store,

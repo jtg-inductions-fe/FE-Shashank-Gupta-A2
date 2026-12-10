@@ -1,20 +1,13 @@
-import { useEffect } from 'react';
 import { Outlet } from 'react-router';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';
 
 import { NotificationProvider } from '@components/common/Notification';
+import { useInitializeAuthQuery } from '@services';
 import { theme } from '@theme';
 
-import { useAppDispatch } from '@hooks';
-import { initializeAuth } from '@store/thunks';
-
 export const Root = () => {
-    const dispatch = useAppDispatch();
-
-    useEffect(() => {
-        void dispatch(initializeAuth());
-    }, [dispatch]);
+    useInitializeAuthQuery();
 
     return (
         <ThemeProvider theme={theme}>

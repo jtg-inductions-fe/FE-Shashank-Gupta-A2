@@ -17,13 +17,13 @@ import {
     Typography,
 } from '@mui/material';
 
+import { githubApi } from '@services';
 import { removeToken } from '@utils';
 
 import { HeaderUserSearch } from './HeaderUserSearch';
 
 import { NAVIGATION_ITEMS, ROUTES } from '@constant';
 import { useAppDispatch, useAuth } from '@hooks';
-import { logout } from '@store/slices';
 
 export const Header = () => {
     const dispatch = useAppDispatch();
@@ -44,7 +44,7 @@ export const Header = () => {
     const handleLogout = () => {
         handleMenuClose();
         removeToken();
-        dispatch(logout());
+        dispatch(githubApi.util.resetApiState());
     };
 
     return (

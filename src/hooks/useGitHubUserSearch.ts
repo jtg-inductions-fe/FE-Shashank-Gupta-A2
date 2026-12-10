@@ -1,38 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { GitHubApiError, githubFetch } from '@services';
+import { getApiErrorMessage, useLazySearchUsersQuery } from '@services';
 
 import { MESSAGES } from '@constant';
-import type { GitHubUser, GitHubUserSearchResponse } from '@types';
+import type { GitHubUser } from '@types';
 
 const SEARCH_DEBOUNCE_DELAY = 350;
-const RESULTS_PER_PAGE = 10;
 const MAX_SEARCH_RESULTS = 100;
 const MIN_SEARCH_LENGTH = 2;
-
-const getSearchErrorMessage = (error: unknown): string => {
-    if (error instanceof GitHubApiError) {
-        switch (error.status) {
-            case 401:
-                return 'GitHub authentication failed.';
-
-            case 403:
-                return 'GitHub API rate limit exceeded or access was denied. Please try again later.';
-
-            case 422:
-                return 'GitHub could not process this search. Try a different query.';
-
-            default:
-                return MESSAGES.unableToFetchUsers;
-        }
-    }
-
-    if (error instanceof TypeError) {
-        return 'Unable to connect to GitHub. Check your internet connection.';
-    }
-
-    return MESSAGES.unableToFetchUsers;
-};
 
 export const useGitHubUserSearch = () => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -47,6 +22,7 @@ export const useGitHubUserSearch = () => {
     const totalCount = useRef(0);
     const loadedResultCount = useRef(0);
     const isLoadingMoreRef = useRef(false);
+    const [searchUsers] = useLazySearchUsersQuery();
 
     useEffect(() => {
         const query = searchQuery.trim();
@@ -72,10 +48,10 @@ export const useGitHubUserSearch = () => {
         const timeoutId = window.setTimeout(() => {
             const fetchUsers = async () => {
                 try {
-                    const response =
-                        await githubFetch<GitHubUserSearchResponse>(
-                            `/search/users?q=${encodeURIComponent(query)}&per_page=${RESULTS_PER_PAGE}&page=1`,
-                        );
+                    const response = await searchUsers({
+                        query,
+                        page: 1,
+                    }).unwrap();
 
                     if (requestId !== searchRequestId.current) {
                         return;
@@ -88,7 +64,12 @@ export const useGitHubUserSearch = () => {
                     loadedResultCount.current = response.items.length;
                 } catch (error: unknown) {
                     if (requestId === searchRequestId.current) {
-                        setSearchError(getSearchErrorMessage(error));
+                        setSearchError(
+                            getApiErrorMessage(
+                                error,
+                                MESSAGES.unableToFetchUsers,
+                            ),
+                        );
                     }
                 } finally {
                     if (requestId === searchRequestId.current) {
@@ -103,7 +84,7 @@ export const useGitHubUserSearch = () => {
         return () => {
             window.clearTimeout(timeoutId);
         };
-    }, [searchQuery]);
+    }, [searchQuery, searchUsers]);
 
     const loadMoreUsers = async (): Promise<void> => {
         const requestId = searchRequestId.current;
@@ -129,9 +110,10 @@ export const useGitHubUserSearch = () => {
         setSearchError(null);
 
         try {
-            const response = await githubFetch<GitHubUserSearchResponse>(
-                `/search/users?q=${encodeURIComponent(query)}&per_page=${RESULTS_PER_PAGE}&page=${nextPage}`,
-            );
+            const response = await searchUsers({
+                query,
+                page: nextPage,
+            }).unwrap();
 
             if (requestId !== searchRequestId.current) {
                 return;
@@ -147,7 +129,9 @@ export const useGitHubUserSearch = () => {
             totalCount.current = response.total_count;
         } catch (error: unknown) {
             if (requestId === searchRequestId.current) {
-                setSearchError(getSearchErrorMessage(error));
+                setSearchError(
+                    getApiErrorMessage(error, MESSAGES.unableToFetchUsers),
+                );
             }
         } finally {
             if (requestId === searchRequestId.current) {
