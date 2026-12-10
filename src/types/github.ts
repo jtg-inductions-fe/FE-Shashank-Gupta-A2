@@ -9,4 +9,14 @@ export interface GitHubUser {
     email: string | null;
     followers: number;
     following: number;
+    blog?: string | null;
+    public_repos?: number;
+    owned_private_repos?: number;
+    total_private_repos?: number;
+}
+
+export interface GitHubUserSearchResponse {
+    total_count: number;
+    incomplete_results: boolean;
+    items: GitHubUser[];
 }

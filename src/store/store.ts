@@ -5,10 +5,11 @@ import {
     type UnknownAction,
 } from '@reduxjs/toolkit';
 
-import { authReducer } from './slices/auth';
+import { authReducer, userDetailsReducer } from './slices';
 
 const rootReducer = combineReducers({
     auth: authReducer,
+    userDetails: userDetailsReducer,
 });
 
 type RootState = ReturnType<typeof rootReducer>;

@@ -7,6 +7,7 @@ import { Layout } from '@components/layout';
 import { HomePage } from '@pages/HomePage';
 import { LoginPage } from '@pages/LoginPage/LoginPage';
 import { NotFoundPage } from '@pages/NotFoundPage';
+import { UserDetailsPage } from '@pages/UserDetailsPage';
 
 import { Root } from './Root';
 
@@ -23,6 +24,10 @@ const router = createBrowserRouter([
                     {
                         path: ROUTES.HOME,
                         Component: HomePage,
+                    },
+                    {
+                        path: ROUTES.USER_PROFILE,
+                        Component: UserDetailsPage,
                     },
                     {
                         element: <GuestRoute />,
