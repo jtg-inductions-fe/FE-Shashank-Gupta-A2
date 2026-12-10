@@ -53,16 +53,7 @@ To set up the project on your local environment, follow these steps:
 
     > **_NOTE_** : It is recommended to update all packages to their latest versions by running `yarn upgrade --latest`. If the updated packages introduce breaking changes, you may need to adjust the base template accordingly.
 
-4. **Add environment variables**
-
-    Add a **.env file** and add VITE_GITHUB_API_BASE_URL and VITE_GITHUB_TOKEN_KEY fields.
-
-    ```env
-    VITE_GITHUB_API_BASE_URL=https://api.github.com
-    VITE_GITHUB_TOKEN_KEY=<token_key>
-    ```
-
-5. **Run the Development Server**
+4. **Run the Development Server**
 
     ```bash
     yarn dev
@@ -76,25 +67,25 @@ To set up the project on your local environment, follow these steps:
     PORT=<New Port>
     ```
 
-6. **Format the Code**
+5. **Format the Code**
 
     ```bash
     yarn prettier
     ```
 
-7. **Lint the Code**
+6. **Lint the Code**
 
     ```bash
     yarn lint
     ```
 
-8. **To Fix Lint errors**
+7. **To Fix Lint errors**
 
     ```bash
     yarn lint:fix
     ```
 
-9. **Build the Project**
+8. **Build the Project**
 
     ```bash
     yarn build
@@ -102,7 +93,7 @@ To set up the project on your local environment, follow these steps:
 
     This command will generate the optimized production build in the dist directory.
 
-10. **Development Build**
+9. **Development Build**
 
     ```bash
     yarn build:dev
@@ -110,13 +101,13 @@ To set up the project on your local environment, follow these steps:
 
     This command will generate the build for development environment in the dist directory
 
-11. **Preview the build**
+10. **Preview the build**
 
     ```bash
     yarn preview
     ```
 
-12. **Setup Husky (If pre-commit hooks are not working)**
+11. **Setup Husky (If pre-commit hooks are not working)**
 
     ```bash
     yarn prepare

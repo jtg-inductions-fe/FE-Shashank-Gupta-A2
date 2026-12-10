@@ -31,7 +31,7 @@ const rawBaseQuery = fetchBaseQuery({
     prepareHeaders: (headers) => {
         headers.set('Accept', 'application/vnd.github+json');
         const token = getStoredToken();
-        if (token) {
+        if (token && !headers.has('Authorization')) {
             headers.set('Authorization', `Bearer ${token}`);
         }
         return headers;
@@ -86,20 +86,13 @@ export const githubApi = createApi({
                 _extraOptions,
                 baseQueryWithConfig,
             ) => {
-                const previousToken = getStoredToken();
-                const restorePreviousToken = () => {
-                    if (previousToken === null) {
-                        removeToken();
-                    } else {
-                        saveToken(previousToken);
-                    }
-                };
-                saveToken(token);
-
-                const result = await baseQueryWithConfig('/user');
+                const result = await baseQueryWithConfig({
+                    url: '/user',
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
                 if (result.error) {
-                    restorePreviousToken();
-
                     return {
                         error: customError(
                             result.error.status === 401
@@ -113,12 +106,12 @@ export const githubApi = createApi({
                 if (
                     user.login.toLowerCase() !== username.trim().toLowerCase()
                 ) {
-                    restorePreviousToken();
                     return {
                         error: customError(MESSAGES.invalidUsernamePat),
                     };
                 }
 
+                saveToken(token);
                 return { data: user };
             },
             async onQueryStarted(_credentials, { dispatch, queryFulfilled }) {
