@@ -10,21 +10,14 @@ import { getItem, removeItem, saveItem } from '@utils';
 
 import { MESSAGES, TOKEN_KEY } from '@constant';
 import type {
+    GitHubApiData,
+    GitHubApiError,
     GitHubUser,
     GitHubUserSearchResponse,
     LoginCredentials,
 } from '@types';
 
 const BASE_URL = 'https://api.github.com';
-export interface GitHubApiError {
-    status: FetchBaseQueryError['status'];
-    message: string;
-}
-
-const customError = (message: string): GitHubApiError => ({
-    status: 'CUSTOM_ERROR' as const,
-    message,
-});
 
 const rawBaseQuery = fetchBaseQuery({
     baseUrl: BASE_URL,
@@ -58,7 +51,7 @@ const getGitHubErrorMessage = (error: FetchBaseQueryError): string => {
 
 const baseQuery: BaseQueryFn<
     string | FetchArgs,
-    unknown,
+    GitHubApiData,
     GitHubApiError
 > = async (args, api, extraOptions) => {
     const result = await rawBaseQuery(args, api, extraOptions);
@@ -72,7 +65,7 @@ const baseQuery: BaseQueryFn<
         };
     }
 
-    return { data: result.data };
+    return { data: result.data as GitHubApiData };
 };
 
 export const githubApi = createApi({
@@ -95,11 +88,12 @@ export const githubApi = createApi({
                 });
                 if (result.error) {
                     return {
-                        error: customError(
-                            result.error.status === 401
-                                ? MESSAGES.invalidUsernamePat
-                                : MESSAGES.unableToAuthenticate,
-                        ),
+                        error: {
+                            message:
+                                result.error.status === 401
+                                    ? MESSAGES.invalidUsernamePat
+                                    : MESSAGES.unableToAuthenticate,
+                        },
                     };
                 }
 
@@ -108,7 +102,7 @@ export const githubApi = createApi({
                     user.login.toLowerCase() !== username.trim().toLowerCase()
                 ) {
                     return {
-                        error: customError(MESSAGES.invalidUsernamePat),
+                        error: { message: MESSAGES.invalidUsernamePat },
                     };
                 }
 
@@ -148,7 +142,7 @@ export const githubApi = createApi({
                         return { data: null };
                     }
                     return {
-                        error: customError(MESSAGES.unableToRestoreSession),
+                        error: { message: MESSAGES.unableToRestoreSession },
                     };
                 }
 
@@ -185,14 +179,3 @@ export const {
     useGetGitHubUserQuery,
     useLazySearchUsersQuery,
 } = githubApi;
-
-export const getApiErrorMessage = (
-    error: unknown,
-    fallback: string = MESSAGES.githubApiRequestFailed,
-): string =>
-    typeof error === 'object' &&
-    error !== null &&
-    'message' in error &&
-    typeof error.message === 'string'
-        ? error.message
-        : fallback;

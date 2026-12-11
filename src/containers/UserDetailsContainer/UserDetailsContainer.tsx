@@ -21,12 +21,13 @@ import {
     Typography,
 } from '@mui/material';
 
-import { getApiErrorMessage, useGetGitHubUserQuery } from '@services';
+import { useGetGitHubUserQuery } from '@services';
 
 import type { ProfileStatistic } from './UserDetailsContainer.types';
 
 import { MESSAGES } from '@constant';
 import { useAuth } from '@hooks';
+import type { ApiErrorDetails } from '@types';
 
 export const UserDetailsContainer = () => {
     const { username } = useParams();
@@ -60,10 +61,11 @@ export const UserDetailsContainer = () => {
     }
 
     if (error || !profile) {
+        const apiError: ApiErrorDetails | undefined = error;
         const errorMessage =
-            error && 'status' in error && error.status === 404
+            apiError?.status === 404
                 ? `No GitHub user found with username "${username}".`
-                : getApiErrorMessage(error, MESSAGES.unableToFetchProfile);
+                : (apiError?.message ?? MESSAGES.unableToFetchProfile);
 
         return (
             <Container maxWidth="sm">
@@ -178,9 +180,7 @@ export const UserDetailsContainer = () => {
                                     spacing={0.5}
                                 >
                                     <Typography variant="h5">
-                                        {typeof value === 'number'
-                                            ? value.toLocaleString()
-                                            : value}
+                                        {value.toLocaleString()}
                                     </Typography>
                                     <Typography
                                         color="text.secondary"

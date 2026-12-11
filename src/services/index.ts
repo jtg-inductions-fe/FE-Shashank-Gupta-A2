@@ -1,5 +1,4 @@
 export {
-    getApiErrorMessage,
     githubApi,
     useGetGitHubUserQuery,
     useInitializeAuthQuery,

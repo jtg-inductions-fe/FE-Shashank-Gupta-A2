@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { QueryStatus } from '@reduxjs/toolkit/query';
 
-import { getApiErrorMessage, useLazySearchUsersQuery } from '@services';
+import { useLazySearchUsersQuery } from '@services';
 
 import { MESSAGES } from '@constant';
-import type { GitHubUser } from '@types';
+import type { ApiErrorDetails, GitHubUser } from '@types';
 
 const SEARCH_DEBOUNCE_DELAY = 350;
 const MAX_SEARCH_RESULTS = 100;
@@ -48,28 +49,28 @@ export const useGitHubUserSearch = () => {
         const timeoutId = window.setTimeout(() => {
             const fetchUsers = async () => {
                 try {
-                    const response = await searchUsers({
-                        query,
-                        page: 1,
-                    }).unwrap();
+                    const result = await searchUsers({ query, page: 1 });
 
-                    if (requestId !== searchRequestId.current) {
-                        return;
-                    }
-
-                    setSearchResults(response.items);
-
-                    currentPage.current = 1;
-                    totalCount.current = response.total_count;
-                    loadedResultCount.current = response.items.length;
-                } catch (error: unknown) {
                     if (requestId === searchRequestId.current) {
-                        setSearchError(
-                            getApiErrorMessage(
-                                error,
-                                MESSAGES.unableToFetchUsers,
-                            ),
-                        );
+                        if (result.status === QueryStatus.rejected) {
+                            const apiError: ApiErrorDetails = result.error;
+                            setSearchError(
+                                apiError.message ?? MESSAGES.unableToFetchUsers,
+                            );
+                        } else if (result.status === QueryStatus.fulfilled) {
+                            setSearchResults(result.data.items);
+
+                            currentPage.current = 1;
+                            totalCount.current = result.data.total_count;
+                            loadedResultCount.current =
+                                result.data.items.length;
+                        } else {
+                            setSearchError(MESSAGES.unableToFetchUsers);
+                        }
+                    }
+                } catch {
+                    if (requestId === searchRequestId.current) {
+                        setSearchError(MESSAGES.unableToFetchUsers);
                     }
                 } finally {
                     if (requestId === searchRequestId.current) {
@@ -110,28 +111,30 @@ export const useGitHubUserSearch = () => {
         setSearchError(null);
 
         try {
-            const response = await searchUsers({
-                query,
-                page: nextPage,
-            }).unwrap();
+            const result = await searchUsers({ query, page: nextPage });
 
-            if (requestId !== searchRequestId.current) {
-                return;
-            }
-
-            setSearchResults((previousResults) => [
-                ...previousResults,
-                ...response.items,
-            ]);
-
-            currentPage.current = nextPage;
-            loadedResultCount.current += response.items.length;
-            totalCount.current = response.total_count;
-        } catch (error: unknown) {
             if (requestId === searchRequestId.current) {
-                setSearchError(
-                    getApiErrorMessage(error, MESSAGES.unableToFetchUsers),
-                );
+                if (result.status === QueryStatus.rejected) {
+                    const apiError: ApiErrorDetails = result.error;
+                    setSearchError(
+                        apiError.message ?? MESSAGES.unableToFetchUsers,
+                    );
+                } else if (result.status === QueryStatus.fulfilled) {
+                    setSearchResults((previousResults) => [
+                        ...previousResults,
+                        ...result.data.items,
+                    ]);
+
+                    currentPage.current = nextPage;
+                    loadedResultCount.current += result.data.items.length;
+                    totalCount.current = result.data.total_count;
+                } else {
+                    setSearchError(MESSAGES.unableToFetchUsers);
+                }
+            }
+        } catch {
+            if (requestId === searchRequestId.current) {
+                setSearchError(MESSAGES.unableToFetchUsers);
             }
         } finally {
             if (requestId === searchRequestId.current) {

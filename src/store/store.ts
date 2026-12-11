@@ -1,7 +1,7 @@
 import {
     combineReducers,
     configureStore,
-    isRejected,
+    isAnyOf,
     type Middleware,
 } from '@reduxjs/toolkit';
 
@@ -16,27 +16,27 @@ const rootReducer = combineReducers({
 
 type RootState = ReturnType<typeof rootReducer>;
 
-const apiErrorNotificationMiddleware: Middleware = () => (next) => (action) => {
-    const result = next(action);
+const isGitHubApiRejected = isAnyOf(
+    githubApi.endpoints.login.matchRejected,
+    githubApi.endpoints.initializeAuth.matchRejected,
+    githubApi.endpoints.getGitHubUser.matchRejected,
+    githubApi.endpoints.searchUsers.matchRejected,
+);
 
-    if (
-        isRejected(action) &&
-        action.type.startsWith(`${githubApi.reducerPath}/`)
-    ) {
-        const payload = action.payload;
-        const message =
-            typeof payload === 'object' &&
-            payload !== null &&
-            'message' in payload &&
-            typeof payload.message === 'string'
-                ? payload.message
-                : (action.error.message ?? MESSAGES.githubApiRequestFailed);
+const apiErrorNotificationMiddleware: Middleware<object, RootState> =
+    () => (next) => (action) => {
+        const result = next(action);
 
-        notifyApiError(message);
-    }
+        if (isGitHubApiRejected(action)) {
+            notifyApiError(
+                action.payload?.message ??
+                    action.error.message ??
+                    MESSAGES.githubApiRequestFailed,
+            );
+        }
 
-    return result;
-};
+        return result;
+    };
 
 const createAppStore = (preloadedState?: Partial<RootState>) =>
     configureStore({
