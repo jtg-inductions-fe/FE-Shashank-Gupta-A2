@@ -8,7 +8,7 @@ import {
 
 import { getItem, removeItem, saveItem } from '@utils';
 
-import { MESSAGES, TOKEN_KEY } from '@constant';
+import { GITHUB_API_ERROR_MESSAGES, MESSAGES, TOKEN_KEY } from '@constant';
 import type {
     GitHubApiData,
     GitHubApiError,
@@ -32,22 +32,9 @@ const rawBaseQuery = fetchBaseQuery({
     },
 });
 
-const getGitHubErrorMessage = (error: FetchBaseQueryError): string => {
-    switch (error.status) {
-        case 401:
-            return 'GitHub authentication failed.';
-        case 403:
-            return 'GitHub API rate limit exceeded or access was denied. Please try again later.';
-        case 404:
-            return 'GitHub user was not found.';
-        case 422:
-            return 'GitHub could not process this request. Try a different query.';
-        case 'FETCH_ERROR':
-            return 'Unable to connect to GitHub. Check your internet connection.';
-        default:
-            return MESSAGES.githubApiRequestFailed;
-    }
-};
+const getGitHubErrorMessage = (error: FetchBaseQueryError): string =>
+    GITHUB_API_ERROR_MESSAGES[String(error.status)] ??
+    MESSAGES.githubApiRequestFailed;
 
 const baseQuery: BaseQueryFn<
     string | FetchArgs,

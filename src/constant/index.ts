@@ -1,5 +1,6 @@
 export { COLORS } from './colors';
 export { FONT_WEIGHT } from './fontWeight';
+export { GITHUB_API_ERROR_MESSAGES } from './githubApiErrors';
 export { GITHUB_PAT_REGEX } from './githubPat';
 export { MESSAGES } from './messages';
 export { NAVIGATION_ITEMS } from './navigation';
