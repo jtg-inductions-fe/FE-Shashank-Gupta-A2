@@ -93,7 +93,17 @@ To set up the project on your local environment, follow these steps:
 
     This command will generate the optimized production build in the dist directory.
 
-9. **Development Build**
+9. **Run Tests**
+
+    ```bash
+    yarn test
+    ```
+
+    To run tests in watch mode, use `yarn test:watch`. To generate a coverage
+    report for the login and authentication flow, use `yarn test:coverage`.
+    The HTML report is written to `coverage/index.html`.
+
+10. **Development Build**
 
     ```bash
     yarn build:dev
@@ -101,13 +111,13 @@ To set up the project on your local environment, follow these steps:
 
     This command will generate the build for development environment in the dist directory
 
-10. **Preview the build**
+11. **Preview the build**
 
     ```bash
     yarn preview
     ```
 
-11. **Setup Husky (If pre-commit hooks are not working)**
+12. **Setup Husky (If pre-commit hooks are not working)**
 
     ```bash
     yarn prepare
