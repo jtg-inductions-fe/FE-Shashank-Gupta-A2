@@ -1,8 +1,7 @@
 import { type UIEvent, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 
-import ClearIcon from '@mui/icons-material/Clear';
-import SearchIcon from '@mui/icons-material/Search';
+import { Clear, Search } from '@mui/icons-material';
 import {
     Autocomplete,
     Avatar,
@@ -158,7 +157,7 @@ export const HeaderUserSearchContainer = () => {
                                 ...params.InputProps,
                                 startAdornment: (
                                     <>
-                                        <SearchIcon color="action" />
+                                        <Search color="action" />
                                         {params.InputProps.startAdornment}
                                     </>
                                 ),
@@ -181,7 +180,7 @@ export const HeaderUserSearchContainer = () => {
                                                 }
                                                 size="small"
                                             >
-                                                <ClearIcon fontSize="small" />
+                                                <Clear fontSize="small" />
                                             </IconButton>
                                         )}
                                         {params.InputProps.endAdornment}

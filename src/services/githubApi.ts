@@ -6,9 +6,9 @@ import {
     type FetchBaseQueryError,
 } from '@reduxjs/toolkit/query/react';
 
-import { getStoredToken, removeToken, saveToken } from '@utils';
+import { getItem, removeItem, saveItem } from '@utils';
 
-import { MESSAGES } from '@constant';
+import { MESSAGES, TOKEN_KEY } from '@constant';
 import type {
     GitHubUser,
     GitHubUserSearchResponse,
@@ -30,7 +30,7 @@ const rawBaseQuery = fetchBaseQuery({
     baseUrl: BASE_URL,
     prepareHeaders: (headers) => {
         headers.set('Accept', 'application/vnd.github+json');
-        const token = getStoredToken();
+        const token = getItem(TOKEN_KEY);
         if (token && !headers.has('Authorization')) {
             headers.set('Authorization', `Bearer ${token}`);
         }
@@ -111,7 +111,7 @@ export const githubApi = createApi({
                     };
                 }
 
-                saveToken(token);
+                saveItem(TOKEN_KEY, token);
                 return { data: user };
             },
             async onQueryStarted(_credentials, { dispatch, queryFulfilled }) {
@@ -135,7 +135,7 @@ export const githubApi = createApi({
         }),
         initializeAuth: builder.query<GitHubUser | null, void>({
             queryFn: async (_arg, _api, _extraOptions, baseQueryWithConfig) => {
-                const token = getStoredToken();
+                const token = getItem(TOKEN_KEY);
                 if (!token) {
                     return { data: null };
                 }
@@ -143,7 +143,7 @@ export const githubApi = createApi({
                 const result = await baseQueryWithConfig('/user');
                 if (result.error) {
                     if (result.error.status === 401) {
-                        removeToken();
+                        removeItem(TOKEN_KEY);
                         return { data: null };
                     }
                     return {

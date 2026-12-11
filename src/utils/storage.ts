@@ -1,12 +1,10 @@
-const TOKEN_KEY = 'github_token';
+export const getItem = (key: string): string | null =>
+    localStorage.getItem(key);
 
-export const getStoredToken = (): string | null =>
-    localStorage.getItem(TOKEN_KEY);
-
-export const saveToken = (token: string): void => {
-    localStorage.setItem(TOKEN_KEY, token);
+export const saveItem = (key: string, value: string): void => {
+    localStorage.setItem(key, value);
 };
 
-export const removeToken = (): void => {
-    localStorage.removeItem(TOKEN_KEY);
+export const removeItem = (key: string): void => {
+    localStorage.removeItem(key);
 };

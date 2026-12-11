@@ -1,1 +1,1 @@
-export { getStoredToken, removeToken, saveToken } from './storage';
+export { getItem, removeItem, saveItem } from './storage';

@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 
-import { NotificationContext } from '@components/common/Notification/NotificationContext';
+import { NotificationContext } from '@components/common/Notification';
 
 export const useNotification = () => {
     const context = useContext(NotificationContext);

@@ -18,9 +18,9 @@ import {
 } from '@mui/material';
 
 import { githubApi } from '@services';
-import { removeToken } from '@utils';
+import { removeItem } from '@utils';
 
-import { NAVIGATION_ITEMS, ROUTES } from '@constant';
+import { NAVIGATION_ITEMS, ROUTES, TOKEN_KEY } from '@constant';
 import { HeaderUserSearchContainer } from '@containers/HeaderUserSearchContainer';
 import { useAppDispatch, useAuth } from '@hooks';
 
@@ -40,7 +40,7 @@ export const HeaderContainer = () => {
 
     const handleLogout = () => {
         handleMenuClose();
-        removeToken();
+        removeItem(TOKEN_KEY);
         dispatch(githubApi.util.resetApiState());
     };
 

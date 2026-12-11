@@ -1,14 +1,14 @@
 import { getApiErrorMessage, useInitializeAuthQuery } from '@services';
-import { getStoredToken } from '@utils';
+import { getItem } from '@utils';
 
-import { MESSAGES } from '@constant';
+import { MESSAGES, TOKEN_KEY } from '@constant';
 
 const useAuth = () => {
     const { data, error, isLoading } = useInitializeAuthQuery();
 
     return {
         user: data ?? null,
-        token: getStoredToken(),
+        token: getItem(TOKEN_KEY),
         isAuthenticated: Boolean(data),
         isInitializing: isLoading,
         error: error

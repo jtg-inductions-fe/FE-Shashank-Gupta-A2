@@ -1,9 +1,11 @@
 import { useParams } from 'react-router';
 
-import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import LanguageIcon from '@mui/icons-material/Language';
-import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import {
+    EmailOutlined,
+    GitHub,
+    Language,
+    LocationOnOutlined,
+} from '@mui/icons-material';
 import {
     Alert,
     Avatar,
@@ -137,7 +139,7 @@ export const UserDetailsContainer = () => {
                                         alignItems="center"
                                         spacing={0.5}
                                     >
-                                        <LocationOnOutlinedIcon
+                                        <LocationOnOutlined
                                             color="action"
                                             fontSize="small"
                                             aria-hidden="true"
@@ -153,7 +155,7 @@ export const UserDetailsContainer = () => {
                                 href={profile.html_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                startIcon={<GitHubIcon />}
+                                startIcon={<GitHub />}
                                 variant="outlined"
                             >
                                 GitHub profile
@@ -213,7 +215,7 @@ export const UserDetailsContainer = () => {
                                             alignItems="center"
                                             spacing={1}
                                         >
-                                            <LanguageIcon
+                                            <Language
                                                 fontSize="small"
                                                 aria-hidden="true"
                                             />
@@ -233,7 +235,7 @@ export const UserDetailsContainer = () => {
                                             alignItems="center"
                                             spacing={1}
                                         >
-                                            <EmailOutlinedIcon
+                                            <EmailOutlined
                                                 fontSize="small"
                                                 aria-hidden="true"
                                             />

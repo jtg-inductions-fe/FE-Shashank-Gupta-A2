@@ -4,4 +4,5 @@ export { GITHUB_PAT_REGEX } from './githubPat';
 export { MESSAGES } from './messages';
 export { NAVIGATION_ITEMS } from './navigation';
 export { ROUTES } from './routes';
+export { TOKEN_KEY } from './storage';
 export { HTML_FONT_SIZE, SCALING_FACTOR } from './themeConstant';
