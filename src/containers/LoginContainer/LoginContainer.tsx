@@ -1,33 +1,20 @@
-import { type FormEvent, useEffect, useState } from 'react';
+import { type FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { Button, Container, Stack, TextField, Typography } from '@mui/material';
 
-import { getApiErrorMessage, useLoginMutation } from '@services';
+import { useLoginMutation } from '@services';
 
 import { GITHUB_PAT_REGEX, MESSAGES, ROUTES } from '@constant';
-import { useAuth, useNotification } from '@hooks';
+import { useNotification } from '@hooks';
 
 export const LoginContainer = () => {
     const navigate = useNavigate();
     const { showNotification } = useNotification();
-    const [login, { isLoading, error: loginError }] = useLoginMutation();
-    const { error: authError } = useAuth();
+    const [login, { isLoading }] = useLoginMutation();
     const [username, setUsername] = useState('');
     const [token, setToken] = useState('');
     const isTokenInvalid = token.length > 0 && !GITHUB_PAT_REGEX.test(token);
-
-    useEffect(() => {
-        const error = loginError ?? authError;
-        if (error) {
-            showNotification(
-                typeof error === 'string'
-                    ? error
-                    : getApiErrorMessage(error, MESSAGES.unableToAuthenticate),
-                'error',
-            );
-        }
-    }, [authError, loginError, showNotification]);
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();

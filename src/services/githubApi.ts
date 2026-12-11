@@ -30,6 +30,7 @@ const rawBaseQuery = fetchBaseQuery({
     baseUrl: BASE_URL,
     prepareHeaders: (headers) => {
         headers.set('Accept', 'application/vnd.github+json');
+        headers.set('X-GitHub-Api-Version', '2026-03-10');
         const token = getItem(TOKEN_KEY);
         if (token && !headers.has('Authorization')) {
             headers.set('Authorization', `Bearer ${token}`);

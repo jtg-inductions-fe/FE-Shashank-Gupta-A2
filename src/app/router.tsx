@@ -5,8 +5,10 @@ import { ProtectedRoute } from '@components/common/ProtectedRoute';
 import { RouteErrorHandler } from '@components/ErrorHandler';
 import { Layout } from '@components/layout';
 import { HomePage } from '@pages/HomePage';
+import { InternalServerErrorPage } from '@pages/InternalServerErrorPage';
 import { LoginPage } from '@pages/LoginPage';
 import { NotFoundPage } from '@pages/NotFoundPage';
+import { ProtectedPage } from '@pages/ProtectedPage';
 import { UserDetailsPage } from '@pages/UserDetailsPage';
 
 import { Root } from './Root';
@@ -30,6 +32,14 @@ const router = createBrowserRouter([
                         Component: UserDetailsPage,
                     },
                     {
+                        path: ROUTES.NOT_FOUND,
+                        Component: NotFoundPage,
+                    },
+                    {
+                        path: ROUTES.INTERNAL_SERVER_ERROR,
+                        Component: InternalServerErrorPage,
+                    },
+                    {
                         element: <GuestRoute />,
                         children: [
                             {
@@ -40,7 +50,12 @@ const router = createBrowserRouter([
                     },
                     {
                         element: <ProtectedRoute />,
-                        children: [],
+                        children: [
+                            {
+                                path: ROUTES.PROTECTED,
+                                Component: ProtectedPage,
+                            },
+                        ],
                     },
                     {
                         path: '*',

@@ -1,12 +1,15 @@
 import {
     type SyntheticEvent,
     useCallback,
+    useEffect,
     useMemo,
     useRef,
     useState,
 } from 'react';
 
 import { Alert, Snackbar, type SnackbarCloseReason } from '@mui/material';
+
+import { subscribeToApiErrors } from '@utils';
 
 import type {
     ActiveNotification,
@@ -44,6 +47,14 @@ export const NotificationProvider = ({
 
     const contextValue = useMemo(
         () => ({ showNotification }),
+        [showNotification],
+    );
+
+    useEffect(
+        () =>
+            subscribeToApiErrors((message) =>
+                showNotification(message, 'error'),
+            ),
         [showNotification],
     );
 

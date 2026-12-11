@@ -1,0 +1,1 @@
+export { InternalServerErrorPage } from './InternalServerErrorPage';
