@@ -9,8 +9,15 @@
             "@services": ["services"],
             "@utils": ["utils"],
             "@app/*": ["app/*"],
+            "@components": ["components"],
             "@components/*": ["components/*"],
-            "@pages/*": ["pages/*"]
+            "@containers": ["containers"],
+            "@containers/*": ["containers/*"],
+            "@pages": ["pages"],
+            "@pages/*": ["pages/*"],
+            "@store": ["store/store"],
+            "@store/*": ["store/*"],
+            "@hooks": ["hooks"]
         }
     }
 }

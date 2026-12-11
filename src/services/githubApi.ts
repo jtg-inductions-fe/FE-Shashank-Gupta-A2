@@ -1,0 +1,168 @@
+import {
+    type BaseQueryFn,
+    createApi,
+    type FetchArgs,
+    fetchBaseQuery,
+    type FetchBaseQueryError,
+} from '@reduxjs/toolkit/query/react';
+
+import { getItem, removeItem, saveItem } from '@utils';
+
+import { GITHUB_API_ERROR_MESSAGES, MESSAGES, TOKEN_KEY } from '@constant';
+import type {
+    GitHubApiData,
+    GitHubApiError,
+    GitHubUser,
+    GitHubUserSearchResponse,
+    LoginCredentials,
+} from '@types';
+
+const BASE_URL = 'https://api.github.com';
+
+const rawBaseQuery = fetchBaseQuery({
+    baseUrl: BASE_URL,
+    prepareHeaders: (headers) => {
+        headers.set('Accept', 'application/vnd.github+json');
+        headers.set('X-GitHub-Api-Version', '2026-03-10');
+        const token = getItem(TOKEN_KEY);
+        if (token && !headers.has('Authorization')) {
+            headers.set('Authorization', `Bearer ${token}`);
+        }
+        return headers;
+    },
+});
+
+const getGitHubErrorMessage = (error: FetchBaseQueryError): string =>
+    GITHUB_API_ERROR_MESSAGES[String(error.status)] ??
+    MESSAGES.githubApiRequestFailed;
+
+const baseQuery: BaseQueryFn<
+    string | FetchArgs,
+    GitHubApiData,
+    GitHubApiError
+> = async (args, api, extraOptions) => {
+    const result = await rawBaseQuery(args, api, extraOptions);
+
+    if (result.error) {
+        return {
+            error: {
+                status: result.error.status,
+                message: getGitHubErrorMessage(result.error),
+            },
+        };
+    }
+
+    return { data: result.data as GitHubApiData };
+};
+
+export const githubApi = createApi({
+    reducerPath: 'githubApi',
+    baseQuery,
+    tagTypes: ['Profile'],
+    endpoints: (builder) => ({
+        login: builder.mutation<GitHubUser, LoginCredentials>({
+            queryFn: async (
+                { username, token },
+                _api,
+                _extraOptions,
+                baseQueryWithConfig,
+            ) => {
+                const result = await baseQueryWithConfig({
+                    url: '/user',
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+                if (result.error) {
+                    return {
+                        error: {
+                            message:
+                                result.error.status === 401
+                                    ? MESSAGES.invalidUsernamePat
+                                    : MESSAGES.unableToAuthenticate,
+                        },
+                    };
+                }
+
+                const user = result.data as GitHubUser;
+                if (
+                    user.login.toLowerCase() !== username.trim().toLowerCase()
+                ) {
+                    return {
+                        error: { message: MESSAGES.invalidUsernamePat },
+                    };
+                }
+
+                saveItem(TOKEN_KEY, token);
+                return { data: user };
+            },
+            async onQueryStarted(_credentials, { dispatch, queryFulfilled }) {
+                const user = await queryFulfilled.then(
+                    ({ data }) => data,
+                    () => null,
+                );
+                if (!user) {
+                    return;
+                }
+
+                await dispatch(
+                    githubApi.util.upsertQueryData(
+                        'initializeAuth',
+                        undefined,
+                        user,
+                    ),
+                );
+            },
+            invalidatesTags: ['Profile'],
+        }),
+        initializeAuth: builder.query<GitHubUser | null, void>({
+            queryFn: async (_arg, _api, _extraOptions, baseQueryWithConfig) => {
+                const token = getItem(TOKEN_KEY);
+                if (!token) {
+                    return { data: null };
+                }
+
+                const result = await baseQueryWithConfig('/user');
+                if (result.error) {
+                    if (result.error.status === 401) {
+                        removeItem(TOKEN_KEY);
+                        return { data: null };
+                    }
+                    return {
+                        error: { message: MESSAGES.unableToRestoreSession },
+                    };
+                }
+
+                return {
+                    data: result.data as GitHubUser,
+                };
+            },
+        }),
+        getGitHubUser: builder.query<
+            GitHubUser,
+            { username: string; isOwnProfile: boolean }
+        >({
+            query: ({ username, isOwnProfile }) =>
+                isOwnProfile
+                    ? '/user'
+                    : `/users/${encodeURIComponent(username)}`,
+            providesTags: (_result, _error, arg) => [
+                { type: 'Profile', id: arg.username.toLowerCase() },
+            ],
+        }),
+        searchUsers: builder.query<
+            GitHubUserSearchResponse,
+            { query: string; page: number }
+        >({
+            query: ({ query, page }) =>
+                `/search/users?q=${encodeURIComponent(query)}&per_page=10&page=${page}`,
+        }),
+    }),
+});
+
+export const {
+    useLoginMutation,
+    useInitializeAuthQuery,
+    useGetGitHubUserQuery,
+    useLazySearchUsersQuery,
+} = githubApi;
