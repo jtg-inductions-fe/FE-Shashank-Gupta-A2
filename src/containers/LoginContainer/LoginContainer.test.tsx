@@ -1,7 +1,7 @@
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { Provider } from 'react-redux';
 
-import { delay, http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Root } from '@app/Root';
@@ -119,11 +119,16 @@ describe('GitHub login flow', () => {
         const storeAndRouter = renderLoginFlow();
         const githubUser = createGitHubUser();
         const authorizationHeader = vi.fn();
+        let releaseResponse!: () => void;
+        const responseGate = new Promise<void>((resolve) => {
+            releaseResponse = resolve;
+        });
 
         server.use(
-            http.get(userEndpoint, ({ request }) => {
+            http.get(userEndpoint, async ({ request }) => {
                 authorizationHeader(request.headers.get('authorization'));
-                return delay(100).then(() => HttpResponse.json(githubUser));
+                await responseGate;
+                return HttpResponse.json(githubUser);
             }),
         );
 
@@ -137,9 +142,14 @@ describe('GitHub login flow', () => {
         );
         await user.click(screen.getByRole('button', { name: 'Login' }));
 
-        expect(
-            await screen.findByRole('button', { name: 'Logging in...' }),
-        ).toBeDisabled();
+        try {
+            expect(
+                await screen.findByRole('button', { name: 'Logging in...' }),
+            ).toBeDisabled();
+        } finally {
+            releaseResponse();
+        }
+
         expect(await screen.findByTestId('home-page')).toBeInTheDocument();
         expect(storeAndRouter.router.state.location.pathname).toBe('/');
         expect(localStorage.getItem('github_token')).toBe(validPat);
